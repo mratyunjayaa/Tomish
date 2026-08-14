@@ -47,7 +47,7 @@ src/
 ### Clone
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/mratyunjayaa/tomish
 ```
 
 ### Install Dependencies
