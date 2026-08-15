@@ -40,25 +40,23 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-800/80">
           
-          {/* Column 1: Brand & Logo */}
+          {/* Column 1: Brand & Logo (Exact match with Navbar branding) */}
           <div className="lg:col-span-4 space-y-4 pr-0 lg:pr-4">
-            {/* Logo Header */}
-            <div className="flex items-center gap-3">
-              <div 
-                className="p-2.5 rounded-2xl flex items-center justify-center shadow-md shadow-[var(--color-primary,#0a61af)]/30"
-                style={{ backgroundColor: "var(--color-primary, #0a61af)" }}
-              >
-                <BotMessageSquare className="w-8 h-8 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-2xl font-bold tracking-wider text-white font-serif leading-none">
+            <Link
+              to="/"
+              aria-label="TOMISH Solutions Homepage"
+              className="flex items-center gap-2.5 font-sans"
+            >
+              <BotMessageSquare className="h-7 w-7 text-accent shrink-0 sm:h-8 sm:w-8" />
+              <div className="flex flex-col leading-tight">
+                <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
                   TOMISH
                 </span>
-                <span className="text-[10px] font-mono tracking-widest text-[var(--color-secondary,#b9d7ea)] uppercase mt-1">
-                  Solution Pvt. Ltd.
+                <span className="-mt-1 ml-1 text-[9px] font-medium tracking-widest text-slate-400 uppercase">
+                  Solutions
                 </span>
               </div>
-            </div>
+            </Link>
 
             {/* Description */}
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm pt-1 font-sans">
@@ -68,7 +66,7 @@ export default function Footer() {
             {/* Social Media Pill Buttons */}
             <div className="flex items-center gap-3 pt-3">
               {[
-                { icon: FaInstagram, href: "#", label: "Instagram" },
+                { icon: FaInstagram, href: "https://www.instagram.com/tomish.in", label: "Instagram" },
                 { icon: FaLinkedin, href: "#", label: "LinkedIn" },
                 { icon: FaFacebookF, href: "#", label: "Facebook" },
               ].map((social, idx) => (
@@ -150,9 +148,9 @@ export default function Footer() {
               </a>
 
               <a 
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`https://wa.me/${whatsappNumber}`} 
+                target="_blank" 
+                rel="noopener noreferrer" 
                 className="flex items-center gap-3 hover:text-[var(--color-secondary,#b9d7ea)] transition-colors"
               >
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
@@ -185,7 +183,7 @@ export default function Footer() {
         {/* --- COPYRIGHT & SCROLL TO TOP ROW --- */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
           <p className="text-center sm:text-left">
-            © {new Date().getFullYear()} <span className="text-slate-200">Tomish Solution Pvt. Ltd.</span> All rights reserved.
+            © {new Date().getFullYear()} <span className="text-slate-200">TOMISH Solutions</span>. All rights reserved.
           </p>
 
           <button

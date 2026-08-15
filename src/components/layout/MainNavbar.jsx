@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { BotMessageSquare, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-import CartIcon from "../common/CartIcon";
-import  NavLinks  from "./NavLinks";
+import NavLinks from "./NavLinks";
 
 const menuVariants = {
   closed: {
@@ -23,20 +22,6 @@ const menuVariants = {
       ease: "easeInOut",
       staggerChildren: 0.05,
       delayChildren: 0.05,
-    },
-  },
-};
-
-const itemVariants = {
-  closed: {
-    opacity: 0,
-    y: -8,
-  },
-  open: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.2,
     },
   },
 };
@@ -84,39 +69,29 @@ export default function MainNavbar() {
           : "border-slate-200/80 bg-white shadow-xs"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
-        {/* Logo */}
+      <div className="relative mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
         <a
           href="/"
-          className="flex items-center gap-2 font-sans text-lg font-extrabold tracking-tight text-primary sm:text-xl"
+          className="z-10 flex items-center gap-2.5 font-sans"
         >
-          <BotMessageSquare className="h-6 w-6 text-accent sm:h-7 sm:w-7" />
-          <span>TOMISH</span>
+          <BotMessageSquare className="h-7 w-7 text-accent shrink-0 sm:h-8 sm:w-8" />
+          <div className="flex flex-col leading-tight">
+            <span className="text-lg font-extrabold tracking-tight text-primary sm:text-xl">
+              TOMISH
+            </span>
+            <span className="-mt-1 ml-1 text-[9px] font-medium tracking-widest text-slate-500 uppercase">
+              Solutions
+            </span>
+          </div>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-1 font-sans text-sm tracking-wide md:flex lg:gap-2">
+        {/* Desktop Navigation (Dead Center) */}
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 font-sans text-sm tracking-wide md:flex lg:gap-2">
           <NavLinks />
         </div>
 
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-4 md:flex">
-          <div className="h-6 w-px bg-slate-200" />
-
-          <button
-            type="button"
-            className="rounded-lg bg-accent px-5 py-2 font-sans text-sm font-semibold text-white transition hover:opacity-90 active:scale-95"
-          >
-            Login
-          </button>
-
-          <CartIcon />
-        </div>
-
-        {/* Mobile Actions */}
-        <div className="flex items-center gap-3 md:hidden">
-          <CartIcon />
-
+        {/* Mobile Hamburger Button (Right-aligned) */}
+        <div className="z-10 flex items-center md:hidden">
           <button
             type="button"
             className="p-1.5 text-primary transition hover:text-accent"
@@ -143,18 +118,6 @@ export default function MainNavbar() {
           >
             <div className="space-y-4 px-6 pb-6 pt-4 font-sans">
               <NavLinks mobile onItemClick={() => setIsOpen(false)} />
-
-              <motion.div
-                variants={itemVariants}
-                className="border-t border-slate-100 pt-4"
-              >
-                <button
-                  type="button"
-                  className="w-full rounded-lg bg-accent py-2.5 text-sm font-semibold text-white transition active:scale-95"
-                >
-                  Login
-                </button>
-              </motion.div>
             </div>
           </motion.div>
         )}
