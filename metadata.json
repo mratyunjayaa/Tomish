@@ -1,6 +1,6 @@
 {
   "name": "TOMISH",
-  "description": "Interactive STEM and Robotics learning platform powered by AI.",
+  "description": "AI, Robotics, and STEM technology solutions platform empowering schools and students with hands-on learning.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

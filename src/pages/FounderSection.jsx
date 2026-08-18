@@ -50,7 +50,7 @@ export default function FounderSection() {
     <>
       {isAboutPage && (
         <SEO
-          title="About Us & Founder's Vision | TOMISH STEM Education"
+          title="About TOMISH | AI & Technology Solutions"
           description="Learn about Abhishek Mishra's vision at TOMISH to empower students in rural and urban communities with quality AI, STEM, and robotics learning."
           canonicalPath="/about"
           schema={aboutSchema}

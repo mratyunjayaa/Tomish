@@ -128,7 +128,7 @@ export default function ServicesSection() {
     <>
       {isServicesPage && (
         <SEO
-          title="STEM & Robotics Learning Programs | TOMISH"
+          title="TOMISH | AI, Robotics & Automation Services"
           description="Explore TOMISH's comprehensive STEM tracks including AI & Machine Learning, Robotics & Automation, IoT Microcontrollers, and Cybersecurity Labs."
           canonicalPath="/services"
           schema={servicesSchema}

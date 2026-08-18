@@ -38,7 +38,7 @@ const homeSchema = {
       "@id": "https://tomish.in/#website",
       "url": "https://tomish.in",
       "name": "TOMISH",
-      "description": "Interactive AI & Robotics Education Platform",
+      "description": "AI, Robotics & Technology Solutions",
       "publisher": {
         "@id": "https://tomish.in/#organization"
       }
@@ -50,7 +50,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
       <SEO
-        title="TOMISH | Interactive AI & Robotics Education Platform"
+        title="TOMISH | AI, Robotics & Technology Solutions"
         description="Empowering students and schools with cutting-edge STEM, Robotics, AI, and IoT education programs. Discover hands-on learning kits and workshops."
         canonicalPath="/"
         schema={homeSchema}

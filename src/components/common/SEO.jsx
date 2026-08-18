@@ -3,10 +3,10 @@ import { useLocation } from "react-router-dom";
 
 const BASE_URL = "https://tomish.in";
 const DEFAULT_IMAGE = "https://tomish.in/og-image.svg";
-const SITE_NAME = "TOMISH | AI & Robotics Education";
+const SITE_NAME = "TOMISH | AI, Robotics & Technology Solutions";
 
 export default function SEO({
-  title = "TOMISH | Interactive AI & Robotics Education Platform",
+  title = "TOMISH | AI, Robotics & Technology Solutions",
   description = "Empowering students and schools with cutting-edge STEM, Robotics, AI, and IoT education programs. Discover hands-on learning kits and workshops.",
   canonicalPath,
   ogType = "website",

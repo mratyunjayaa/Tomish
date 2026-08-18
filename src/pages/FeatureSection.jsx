@@ -73,7 +73,7 @@ export default function FeatureSection() {
     <>
       {isFeaturesPage && (
         <SEO
-          title="Impact & STEM Lab Features | TOMISH Solutions"
+          title="Innovation Labs & Products | TOMISH"
           description="Discover TOMISH's impact across 10,000+ students and 50+ partner schools. Explore our cutting-edge AI and robotics laboratory features."
           canonicalPath="/features"
           schema={featureSchema}

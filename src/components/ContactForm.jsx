@@ -213,7 +213,7 @@ export default function ContactForm() {
     <>
       {isContactPage && (
         <SEO
-          title="Book a Free Demo | Partner with TOMISH STEM Labs"
+          title="Contact TOMISH | Technology Solutions"
           description="Schedule a personalized STEM, AI, and Robotics lab demo for your school or institution. Connect with our education experts today."
           canonicalPath="/contact"
           schema={contactSchema}

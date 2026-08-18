@@ -37,7 +37,7 @@ export default function UnderMaintenance() {
   return (
     <>
       <SEO
-        title="News & Press Desk | TOMISH Education Updates"
+        title="Press & Media Desk | TOMISH"
         description="Stay updated on the latest STEM education initiatives, school lab launches, robotics competitions, and press releases from TOMISH."
         canonicalPath="/news"
         schema={newsSchema}
