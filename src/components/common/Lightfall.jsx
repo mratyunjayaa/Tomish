@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
 
 const MAX_COLORS = 8;
+const DEFAULT_COLORS = ['#b9d7ea', '#4381b0', '#0a61af', '#93c5fd'];
+const DEFAULT_BG = '#0a61af';
 
 const hexToRGB = hex => {
   const c = hex.replace('#', '').padEnd(6, '0');
@@ -12,7 +14,7 @@ const hexToRGB = hex => {
 };
 
 const prepColors = input => {
-  const base = (input && input.length ? input : ['#A6C8FF', '#5227FF', '#FF9FFC']).slice(0, MAX_COLORS);
+  const base = (input && input.length ? input : DEFAULT_COLORS).slice(0, MAX_COLORS);
   const count = base.length;
   const arr = [];
   for (let i = 0; i < MAX_COLORS; i++) arr.push(hexToRGB(base[Math.min(i, base.length - 1)]));
@@ -97,7 +99,7 @@ vec2 sceneC(vec2 frag, vec2 r) {
   float z = 0.0;
   float d = 1e3;
   vec4 O = vec4(0.0);
-  for (int k = 0; k < 39; k++) {
+  for (int k = 0; k < 24; k++) {
     if (d <= 1e-4) break;
     O = z * normalize(vec4(P, uZoom, 0.0)) - vec4(0.0, 4.0, 1.0, 0.0) / 4.5;
     d = 1.0 - sqrt(length(O * O));
@@ -169,8 +171,8 @@ const Lightfall = ({
   className,
   dpr,
   paused = false,
-  colors = ['#A6C8FF', '#5227FF', '#FF9FFC'],
-  backgroundColor = '#0A29FF',
+  colors = DEFAULT_COLORS,
+  backgroundColor = DEFAULT_BG,
   speed = 0.5,
   streakCount = 2,
   streakWidth = 1,
@@ -195,15 +197,28 @@ const Lightfall = ({
   const rendererRef = useRef(null);
   const mouseTargetRef = useRef([0, 0]);
   const lastTimeRef = useRef(0);
+  const isVisibleRef = useRef(true);
+
+  // Stringified key for stable dependency tracking
+  const colorsKey = JSON.stringify(colors);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    // Cap DPR at 1.5 for optimal performance and battery efficiency across Retina screens
+    const effectiveDpr = Math.min(
+      dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
+      1.5
+    );
+
     const renderer = new Renderer({
-      dpr: dpr ?? (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1),
+      dpr: effectiveDpr,
       alpha: true,
-      antialias: true
+      antialias: false,
+      powerPreference: 'high-performance',
+      depth: false,
+      stencil: false
     });
     rendererRef.current = renderer;
     const gl = renderer.gl;
@@ -214,7 +229,8 @@ const Lightfall = ({
     canvas.style.display = 'block';
     container.appendChild(canvas);
 
-    const { arr, count, avg } = prepColors(colors);
+    const effectiveColors = JSON.parse(colorsKey);
+    const { arr, count, avg } = prepColors(effectiveColors);
 
     const uniforms = {
       iResolution: { value: [gl.drawingBufferWidth, gl.drawingBufferHeight, 1] },
@@ -255,6 +271,7 @@ const Lightfall = ({
     meshRef.current = mesh;
 
     const resize = () => {
+      if (!container || !renderer) return;
       const rect = container.getBoundingClientRect();
       renderer.setSize(rect.width, rect.height);
       uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1];
@@ -263,6 +280,12 @@ const Lightfall = ({
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(container);
+
+    // Pause rendering when element is offscreen to preserve GPU/CPU cycles
+    const io = new IntersectionObserver(([entry]) => {
+      isVisibleRef.current = entry.isIntersecting;
+    }, { threshold: 0.05 });
+    io.observe(container);
 
     const onPointerMove = e => {
       const rect = canvas.getBoundingClientRect();
@@ -275,11 +298,17 @@ const Lightfall = ({
       }
     };
     if (mouseInteraction) {
-      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointermove', onPointerMove, { passive: true });
     }
 
     const loop = t => {
       rafRef.current = requestAnimationFrame(loop);
+      
+      // Skip render calculations when paused, hidden, or scrolled out of viewport
+      if (paused || !isVisibleRef.current || document.hidden) {
+        return;
+      }
+
       uniforms.iTime.value = t * 0.001;
       if (mouseDampening > 0) {
         if (!lastTimeRef.current) lastTimeRef.current = t;
@@ -295,11 +324,12 @@ const Lightfall = ({
       } else {
         lastTimeRef.current = t;
       }
-      if (!paused && programRef.current && meshRef.current) {
+
+      if (programRef.current && meshRef.current) {
         try {
           renderer.render({ scene: meshRef.current });
-        } catch (e) {
-          console.error(e);
+        } catch {
+          // ignore transient render frame errors during resize
         }
       }
     };
@@ -309,6 +339,7 @@ const Lightfall = ({
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (mouseInteraction) canvas.removeEventListener('pointermove', onPointerMove);
       ro.disconnect();
+      io.disconnect();
       if (canvas.parentElement === container) {
         container.removeChild(canvas);
       }
@@ -329,7 +360,7 @@ const Lightfall = ({
   }, [
     dpr,
     paused,
-    colors,
+    colorsKey,
     backgroundColor,
     speed,
     streakCount,
@@ -345,6 +376,7 @@ const Lightfall = ({
     mouseStrength,
     mouseRadius,
     mouseDampening
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   ]);
 
   return (

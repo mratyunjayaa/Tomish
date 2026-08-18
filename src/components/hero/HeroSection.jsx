@@ -36,10 +36,10 @@ export default function HeroSection() {
         </p>
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-row items-center gap-3 sm:gap-4 pt-4 font-sans font-semibold">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-4 font-sans font-semibold">
           <Link
             to="/services"
-            className="w-full sm:w-auto px-3 sm:px-8 py-3 bg-[var(--color-primary,#0a61af)] hover:opacity-90 text-white text-center rounded-2xl shadow-lg transition text-xs sm:text-base flex items-center justify-center active:scale-95"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-[var(--color-primary,#0a61af)] hover:opacity-90 text-white text-center rounded-2xl shadow-lg transition text-sm sm:text-base flex items-center justify-center active:scale-95 whitespace-nowrap"
           >
             Explore Programs
           </Link>
@@ -48,7 +48,7 @@ export default function HeroSection() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-3 sm:px-8 py-3 bg-white hover:bg-slate-100 text-[#0a61af] text-center rounded-2xl shadow-md transition text-xs sm:text-base flex items-center justify-center active:scale-95"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-100 text-[#0a61af] text-center rounded-2xl shadow-md transition text-sm sm:text-base flex items-center justify-center active:scale-95 whitespace-nowrap"
           >
             Partner With Us
           </a>

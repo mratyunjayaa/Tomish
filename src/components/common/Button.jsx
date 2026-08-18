@@ -10,7 +10,7 @@ export default function Button({
     "inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
   const variants = {
-    primary: "bg-accent text-white hover:bg-amber-600 shadow-lg",
+    primary: "bg-[var(--color-primary,#0a61af)] text-white hover:bg-[var(--color-accent,#4381b0)] shadow-lg shadow-[var(--color-primary,#0a61af)]/25",
     secondary: "bg-white text-primary hover:bg-slate-100 shadow-md",
     outline: "border border-white/30 bg-transparent text-white hover:bg-white/10",
   };

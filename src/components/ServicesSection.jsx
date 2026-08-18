@@ -1,8 +1,45 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { SERVICES_DATA } from "../constants/services";
 import CtaBanner from "./common/CtaBanner";
+import SEO from "./common/SEO";
+
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tomish.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Programs & Services",
+          "item": "https://tomish.in/services"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "STEM & Robotics Learning Programs",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "TOMISH",
+        "url": "https://tomish.in"
+      },
+      "serviceType": "STEM Education, Robotics Labs, AI Training",
+      "areaServed": "IN",
+      "description": "Comprehensive school and student learning tracks covering AI, Robotics, IoT, Microcontrollers, and Cybersecurity."
+    }
+  ]
+};
 
 // Spotlight Glassmorphism Card Wrapper
 function ModernSpotlightCard({ children, onClick }) {
@@ -71,10 +108,32 @@ const cardVariants = {
 
 export default function ServicesSection() {
   const [selectedService, setSelectedService] = useState(null);
+  const location = useLocation();
+  const isServicesPage = location.pathname === "/services";
   const services = SERVICES_DATA || [];
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedService(null);
+      }
+    };
+    if (selectedService) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedService]);
 
   return (
     <>
+      {isServicesPage && (
+        <SEO
+          title="STEM & Robotics Learning Programs | TOMISH"
+          description="Explore TOMISH's comprehensive STEM tracks including AI & Machine Learning, Robotics & Automation, IoT Microcontrollers, and Cybersecurity Labs."
+          canonicalPath="/services"
+          schema={servicesSchema}
+        />
+      )}
       <section
         id="services"
         className="relative w-full py-20 px-4 sm:px-6 lg:px-8 bg-slate-50/60 font-sans overflow-hidden"
@@ -85,12 +144,21 @@ export default function ServicesSection() {
             <span className="text-xs sm:text-sm font-mono uppercase tracking-widest px-3.5 py-1.5 rounded-full border border-[var(--color-secondary,#b9d7ea)] text-[var(--color-primary,#0a61af)] bg-white shadow-xs inline-block mb-3 font-semibold">
               Our Expertise
             </span>
-            <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight"
-              style={{ color: "var(--color-primary, #0a61af)" }}
-            >
-              Programs & Skill Tracks
-            </h2>
+            {isServicesPage ? (
+              <h1
+                className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight"
+                style={{ color: "var(--color-primary, #0a61af)" }}
+              >
+                Programs &amp; Skill Tracks
+              </h1>
+            ) : (
+              <h2
+                className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight"
+                style={{ color: "var(--color-primary, #0a61af)" }}
+              >
+                Programs &amp; Skill Tracks
+              </h2>
+            )}
             <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
               Comprehensive STEM and development tracks designed to prepare students for real-world technology innovation.
             </p>
@@ -139,7 +207,7 @@ export default function ServicesSection() {
 
                     {/* Status Indicator */}
                     <div className="flex items-center gap-2 pt-3 border-t border-slate-200/60">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="h-2 w-2 rounded-full bg-[var(--color-primary,#0a61af)] animate-pulse" />
                       <span className="text-xs font-semibold tracking-wide uppercase text-slate-500">
                         {service.status || "Active Track"}
                       </span>
@@ -168,11 +236,16 @@ export default function ServicesSection() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="service-modal-title"
                 className="relative z-10 w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 overflow-hidden"
               >
                 <button
+                  type="button"
                   onClick={() => setSelectedService(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                  aria-label="Close dialog"
+                  className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-primary,#0a61af)]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -197,6 +270,7 @@ export default function ServicesSection() {
                       Program Overview
                     </span>
                     <h3
+                      id="service-modal-title"
                       className="text-2xl font-bold tracking-tight"
                       style={{ color: "var(--color-primary, #0a61af)" }}
                     >
@@ -231,14 +305,13 @@ export default function ServicesSection() {
                   >
                     Close
                   </button>
-                  <a
-                    href="#contact"
+                  <Link
+                    to="/contact"
                     onClick={() => setSelectedService(null)}
-                    className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity shadow-md hover:opacity-90 active:scale-95"
-                    style={{ backgroundColor: "var(--color-accent, #4381b0)" }}
+                    className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white transition-all shadow-md bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] active:scale-95 flex items-center justify-center"
                   >
                     Inquire Now
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             </div>

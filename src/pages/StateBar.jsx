@@ -32,7 +32,7 @@ export default function StateBar() {
               key={index}
               className="flex items-center justify-center gap-2 sm:gap-3 font-sans font-semibold text-white text-[11px] xs:text-xs sm:text-sm md:text-base"
             >
-              <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-amber-400 shrink-0" />
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary shrink-0" />
               <span className="whitespace-nowrap tracking-wide">
                 {stat.label}
               </span>

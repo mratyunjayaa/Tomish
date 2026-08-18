@@ -1,0 +1,6 @@
+{
+  "name": "TOMISH",
+  "description": "Interactive STEM and Robotics learning platform powered by AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

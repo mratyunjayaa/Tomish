@@ -20,7 +20,7 @@ export const testimonialsData = [
     rating: 5,
     quote:
       "Our students are now building real-world projects using robotics and AI. TOMISH Solutions has significantly enhanced our STEM ecosystem.",
-    name: ", KESHAR SINGH MEENA",
+    name: "KESHAR SINGH MEENA",
     role: "Principal, Jawahar Navodaya Vidyalaya, Surendranagar",
   },
   {
