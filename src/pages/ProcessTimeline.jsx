@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -84,7 +84,7 @@ const stepsData = [
   },
 ];
 
-export default function ProcessTimeline() {
+function ProcessTimeline() {
   const [hoveredId, setHoveredId] = useState(null);
   const shouldReduceMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
@@ -487,3 +487,5 @@ export default function ProcessTimeline() {
     </section>
   );
 }
+
+export default memo(ProcessTimeline);

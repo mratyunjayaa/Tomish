@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, memo } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, useInView, animate } from "framer-motion";
 import { statsData, featuresData } from "../constants/featureData";
@@ -33,7 +33,7 @@ const featureSchema = {
   ]
 };
 
-function CounterNumber({ value = "" }) {
+const MemoizedCounterNumber = memo(function CounterNumber({ value = "" }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
@@ -61,9 +61,9 @@ function CounterNumber({ value = "" }) {
       {suffix}
     </span>
   );
-}
+});
 
-export default function FeatureSection() {
+function FeatureSection() {
   const location = useLocation();
   const isFeaturesPage = location.pathname === "/features";
   const stats = statsData || [];
@@ -131,7 +131,7 @@ export default function FeatureSection() {
                 }}
                 className="bg-white rounded-2xl p-6 sm:p-8 text-center border border-slate-200/60 shadow-xs transition-all duration-300 flex flex-col items-center justify-center cursor-pointer"
               >
-                <CounterNumber value={stat.value} />
+                <MemoizedCounterNumber value={stat.value} />
                 <span className="mt-2 text-xs sm:text-sm font-semibold text-slate-600">
                   {stat.label}
                 </span>
@@ -187,3 +187,5 @@ export default function FeatureSection() {
     </>
   );
 }
+
+export default memo(FeatureSection);

@@ -1,14 +1,15 @@
-import React from "react";
+import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import Typewriter from "../common/Typewriter";
 import Lightfallbg from "../common/Lightfallbg";
-export default function HeroSection() {
-  const whatsappNumber = "9478070741";
-  const whatsappMessage = encodeURIComponent(
-    "Hello! I am interested in partnering with your STEM education programs."
-  );
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
+const WHATSAPP_NUMBER = "9478070741";
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  "Hello! I am interested in partnering with your STEM education programs."
+);
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+
+function HeroSection() {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-start px-4 sm:px-12 lg:px-20 text-white overflow-hidden bg-transparent font-sans">
       {/* Lightfall Shader Canvas Background */}
@@ -45,7 +46,7 @@ export default function HeroSection() {
           </Link>
 
           <a
-            href={whatsappUrl}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-100 text-[#0a61af] text-center rounded-2xl shadow-md transition text-sm sm:text-base flex items-center justify-center active:scale-95 whitespace-nowrap"
@@ -57,3 +58,5 @@ export default function HeroSection() {
     </section>
   );
 }
+
+export default memo(HeroSection);

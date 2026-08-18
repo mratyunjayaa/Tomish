@@ -1,31 +1,31 @@
-import React from "react";
+import React, { memo } from "react";
 import { Building2, Bot, Globe2, MapPin } from "lucide-react";
 
-export default function StateBar() {
-  const stats = [
-    {
-      icon: Building2,
-      label: "Trusted by 50+ Schools",
-    },
-    {
-      icon: Bot,
-      label: "1000+ Students Taught",
-    },
-    {
-      icon: Globe2,
-      label: "10+ Community Programs",
-    },
-    {
-      icon: MapPin,
-      label: "Active Globally",
-    },
-  ];
+const STATS_DATA = [
+  {
+    icon: Building2,
+    label: "Trusted by 50+ Schools",
+  },
+  {
+    icon: Bot,
+    label: "1000+ Students Taught",
+  },
+  {
+    icon: Globe2,
+    label: "10+ Community Programs",
+  },
+  {
+    icon: MapPin,
+    label: "Active Globally",
+  },
+];
 
+function StateBar() {
   return (
     <div className="w-full bg-primary py-4 px-3 sm:px-8 border-y border-white/10 shadow-md">
       {/* Flex container that wraps items nicely with uniform gap spacing */}
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-y-4 gap-x-6 sm:gap-x-8">
-        {stats.map((stat, index) => {
+        {STATS_DATA.map((stat, index) => {
           const Icon = stat.icon;
           return (
             <div
@@ -43,3 +43,5 @@ export default function StateBar() {
     </div>
   );
 }
+
+export default memo(StateBar);

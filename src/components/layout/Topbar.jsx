@@ -1,7 +1,7 @@
-import React from "react";
+import React, { memo } from "react";
 import { MapPin, Mail, Phone } from "lucide-react";
 
-export default function Topbar() {
+function Topbar() {
   return (
     <div className="hidden border-b border-white/10 bg-primary px-4 py-2 text-xs text-white md:block font-sans">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -41,3 +41,5 @@ export default function Topbar() {
     </div>
   );
 }
+
+export default memo(Topbar);

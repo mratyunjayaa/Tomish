@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { 
   BotMessageSquare, 
@@ -15,38 +15,39 @@ import {
 } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaFacebookF, FaYoutube } from "react-icons/fa6";
 
-export default function Footer() {
+const WHATSAPP_NUMBER = "9478070741";
+
+const NAVIGATION_LINKS = [
+  { label: "Home", path: "/" },
+  { label: "STEM Programs", path: "/services" },
+  { label: "About TOMISH", path: "/about" },
+  { label: "Innovation Labs", path: "/features" },
+  { label: "Latest Updates", path: "/news" },
+  { label: "Book a Demo", path: "/contact" },
+];
+
+const RESOURCE_LINKS = [
+  { label: "Robotics & AI Curriculum", path: "/services" },
+  { label: "IoT & Embedded Tracks", path: "/services" },
+  { label: "Teacher Training & Audits", path: "/services" },
+  { label: "School Lab Setup Guidelines", path: "/features" },
+  { label: "Student Project Showcase", path: "/features" },
+  { label: "Institutional FAQs", path: "/#faq" },
+];
+
+const SOCIAL_LINKS = [
+  { icon: FaInstagram, href: "https://www.instagram.com/tomish.in", label: "Instagram" },
+  { icon: FaLinkedin, href: "https://linkedin.com", label: "LinkedIn" },
+  { icon: FaFacebookF, href: "https://facebook.com", label: "Facebook" },
+  { icon: FaYoutube, href: "https://youtube.com", label: "YouTube" },
+];
+
+function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const whatsappNumber = "9478070741";
   const currentYear = new Date().getFullYear();
-
-  const navigationLinks = [
-    { label: "Home", path: "/" },
-    { label: "STEM Programs", path: "/services" },
-    { label: "About TOMISH", path: "/about" },
-    { label: "Innovation Labs", path: "/features" },
-    { label: "Latest Updates", path: "/news" },
-    { label: "Book a Demo", path: "/contact" },
-  ];
-
-  const resourceLinks = [
-    { label: "Robotics & AI Curriculum", path: "/services" },
-    { label: "IoT & Embedded Tracks", path: "/services" },
-    { label: "Teacher Training & Audits", path: "/services" },
-    { label: "School Lab Setup Guidelines", path: "/features" },
-    { label: "Student Project Showcase", path: "/features" },
-    { label: "Institutional FAQs", path: "/about" },
-  ];
-
-  const socialLinks = [
-    { icon: FaInstagram, href: "https://www.instagram.com/tomish.in", label: "Instagram" },
-    { icon: FaLinkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: FaFacebookF, href: "https://facebook.com", label: "Facebook" },
-    { icon: FaYoutube, href: "https://youtube.com", label: "YouTube" },
-  ];
 
   return (
     <footer className="relative w-full bg-slate-100/80 text-slate-600 font-sans border-t border-slate-200/80 overflow-hidden">
@@ -126,7 +127,7 @@ export default function Footer() {
                 Connect With Us
               </span>
               <div className="flex items-center gap-2.5">
-                {socialLinks.map((social, idx) => (
+                {SOCIAL_LINKS.map((social, idx) => (
                   <a
                     key={idx}
                     href={social.href}
@@ -152,7 +153,7 @@ export default function Footer() {
             <div className="w-8 h-0.5 bg-[var(--color-primary,#0a61af)] rounded-full -mt-2" />
             
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 font-sans">
-              {navigationLinks.map((link, index) => (
+              {NAVIGATION_LINKS.map((link, index) => (
                 <li key={index}>
                   <Link 
                     to={link.path} 
@@ -177,7 +178,7 @@ export default function Footer() {
             <div className="w-8 h-0.5 bg-[var(--color-primary,#0a61af)] rounded-full -mt-2" />
 
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 font-sans">
-              {resourceLinks.map((item, index) => (
+              {RESOURCE_LINKS.map((item, index) => (
                 <li key={index}>
                   <Link 
                     to={item.path} 
@@ -210,7 +211,7 @@ export default function Footer() {
               </a>
 
               <a 
-                href={`https://wa.me/${whatsappNumber}`} 
+                href={`https://wa.me/${WHATSAPP_NUMBER}`} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="flex items-center gap-3 hover:text-[var(--color-primary,#0a61af)] transition-colors group"
@@ -218,7 +219,7 @@ export default function Footer() {
                 <div className="p-2 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:text-[var(--color-primary,#0a61af)] group-hover:border-[var(--color-primary,#0a61af)]/40 shadow-xs shrink-0 transition-colors">
                   <Phone className="w-4 h-4" />
                 </div>
-                <span>+91 - {whatsappNumber}</span>
+                <span>+91 - {WHATSAPP_NUMBER}</span>
               </a>
 
               <div className="flex items-start gap-3 text-slate-600">
@@ -289,3 +290,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default memo(Footer);

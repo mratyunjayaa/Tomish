@@ -1,16 +1,14 @@
-import React, { useMemo } from "react";
+import React, { memo } from "react";
 import Lightfall from "./Lightfall";
 
 // Consistent Toimish brand color tokens
 const TOIMISH_LIGHTFALL_COLORS = ['#b9d7ea', '#4381b0', '#0a61af', '#93c5fd'];
 const TOIMISH_BG_COLOR = "#0a61af";
 
-export default function Lightfallbg() {
-  const colors = useMemo(() => TOIMISH_LIGHTFALL_COLORS, []);
-
+function Lightfallbg() {
   return (
     <Lightfall
-      colors={colors}
+      colors={TOIMISH_LIGHTFALL_COLORS}
       backgroundColor={TOIMISH_BG_COLOR}
       speed={1.2}
       streakCount={1}
@@ -28,3 +26,5 @@ export default function Lightfallbg() {
     />
   );
 }
+
+export default memo(Lightfallbg);

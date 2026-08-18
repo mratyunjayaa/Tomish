@@ -1,9 +1,47 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, memo } from "react";
 import { motion } from "framer-motion";
 import { Star, Quote, ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonialsData } from "../constants/testimonialsData";
 
-export default function TestimonialsSection() {
+const TestimonialCard = memo(function TestimonialCard({ testimonial }) {
+  return (
+    <div className="w-full md:w-1/3 shrink-0 px-3 sm:px-4">
+      <motion.div
+        whileHover={{ y: -6, transition: { duration: 0.2 } }}
+        className="h-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md flex flex-col justify-between relative group hover:border-[var(--color-primary,#0a61af)]/60 hover:shadow-xl transition-all duration-300"
+      >
+        <div>
+          {/* Rating & Quote Watermark */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-1 text-[var(--color-accent,#4381b0)]">
+              {[...Array(testimonial.rating || 5)].map((_, i) => (
+                <Star key={i} className="w-4 h-4 fill-[var(--color-accent,#4381b0)] stroke-[var(--color-accent,#4381b0)]" />
+              ))}
+            </div>
+            <Quote className="w-8 h-8 text-slate-200 group-hover:text-[var(--color-accent,#4381b0)] transition-colors" />
+          </div>
+
+          {/* Quote Text */}
+          <p className="text-xs sm:text-sm italic leading-relaxed text-slate-600 mb-8 font-sans">
+            "{testimonial.quote}"
+          </p>
+        </div>
+
+        {/* Author Details */}
+        <div className="border-t border-slate-100 pt-4">
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[var(--color-primary,#0a61af)] transition-colors">
+            {testimonial.name}
+          </h3>
+          <p className="text-xs text-[var(--color-accent,#4381b0)] mt-0.5 font-medium">
+            {testimonial.role}
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+});
+
+function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [itemsPerPage, setItemsPerPage] = useState(1);
@@ -25,13 +63,13 @@ export default function TestimonialsSection() {
     return () => window.removeEventListener("resize", updateItemsPerPage);
   }, [totalItems]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  };
+  }, [maxIndex]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  };
+  }, [maxIndex]);
 
   // Auto-play timer
   useEffect(() => {
@@ -50,7 +88,7 @@ export default function TestimonialsSection() {
       {/* Background Animated Subtle Theme Glows */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[var(--color-primary,#0a61af)]/10 blur-[130px]" />
       <div 
-        className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[var(--color-accent,#4381b0)]/10 blur-[130px]"
+        className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[var(--color-accent,#4381b0)]/10 blur-[130px]" 
       />
 
       {/* Grid Pattern Texture */}
@@ -92,42 +130,10 @@ export default function TestimonialsSection() {
               }}
             >
               {testimonials.map((testimonial, idx) => (
-                <div
+                <TestimonialCard
                   key={testimonial.id || idx}
-                  className="w-full md:w-1/3 shrink-0 px-3 sm:px-4"
-                >
-                  <motion.div
-                    whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                    className="h-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md flex flex-col justify-between relative group hover:border-[var(--color-primary,#0a61af)]/60 hover:shadow-xl transition-all duration-300"
-                  >
-                    <div>
-                      {/* Rating & Quote Watermark */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center gap-1 text-[var(--color-accent,#4381b0)]">
-                          {[...Array(testimonial.rating || 5)].map((_, i) => (
-                            <Star key={i} className="w-4 h-4 fill-[var(--color-accent,#4381b0)] stroke-[var(--color-accent,#4381b0)]" />
-                          ))}
-                        </div>
-                        <Quote className="w-8 h-8 text-slate-200 group-hover:text-[var(--color-accent,#4381b0)] transition-colors" />
-                      </div>
-
-                      {/* Quote Text */}
-                      <p className="text-xs sm:text-sm italic leading-relaxed text-slate-600 mb-8 font-sans">
-                        "{testimonial.quote}"
-                      </p>
-                    </div>
-
-                    {/* Author Details */}
-                    <div className="border-t border-slate-100 pt-4">
-                      <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[var(--color-primary,#0a61af)] transition-colors">
-                        {testimonial.name}
-                      </h3>
-                      <p className="text-xs text-[var(--color-accent,#4381b0)] mt-0.5 font-medium">
-                        {testimonial.role}
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
+                  testimonial={testimonial}
+                />
               ))}
             </motion.div>
           </div>
@@ -176,3 +182,5 @@ export default function TestimonialsSection() {
     </section>
   );
 }
+
+export default memo(TestimonialsSection);

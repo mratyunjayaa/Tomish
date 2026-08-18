@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
@@ -9,7 +9,7 @@ const itemVariants = {
   open: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
 
-export default function NavLinks({ mobile = false, onItemClick }) {
+function NavLinks({ mobile = false, onItemClick }) {
   if (mobile) {
     return (
       <div className="flex flex-col space-y-1.5 py-1">
@@ -63,3 +63,5 @@ export default function NavLinks({ mobile = false, onItemClick }) {
     </div>
   );
 }
+
+export default memo(NavLinks);

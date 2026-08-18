@@ -1,14 +1,14 @@
-import React from "react";
+import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, Calendar, ArrowRight, Sparkles } from "lucide-react";
 
-export default function CtaBanner() {
-  const whatsappNumber = "9478070741";
-  const whatsappMessage = encodeURIComponent(
-    "Hello! I am interested in partnering with your STEM education programs."
-  );
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+const WHATSAPP_NUMBER = "9478070741";
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  "Hello! I am interested in partnering with your STEM education programs."
+);
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
 
+function CtaBanner() {
   return (
     <section className="w-full py-8 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto">
@@ -53,7 +53,7 @@ export default function CtaBanner() {
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
               {/* WhatsApp Action Button */}
               <a
-                href={whatsappUrl}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-5 py-2.5 bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 group backdrop-blur-md"
@@ -79,3 +79,5 @@ export default function CtaBanner() {
     </section>
   );
 }
+
+export default memo(CtaBanner);

@@ -20,7 +20,19 @@ export default function MainLayout() {
       PAGE_TITLES[location.pathname] ||
       "TOMISH | AI, Robotics & Technology Solutions";
     document.title = currentTitle;
-  }, [location.pathname]);
+
+    if (location.hash) {
+      const elementId = location.hash.replace("#", "");
+      const element = document.getElementById(elementId);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-slate-50 font-sans">

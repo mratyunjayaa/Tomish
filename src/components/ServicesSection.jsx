@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, memo } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, ArrowUpRight } from "lucide-react";
@@ -42,7 +42,7 @@ const servicesSchema = {
 };
 
 // Spotlight Glassmorphism Card Wrapper
-function ModernSpotlightCard({ children, onClick }) {
+const ModernSpotlightCard = memo(function ModernSpotlightCard({ children, onClick }) {
   const handleMouseMove = (e) => {
     const { currentTarget, clientX, clientY } = e;
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -87,7 +87,7 @@ function ModernSpotlightCard({ children, onClick }) {
       </div>
     </div>
   );
-}
+});
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -106,11 +106,15 @@ const cardVariants = {
   },
 };
 
-export default function ServicesSection() {
+function ServicesSection() {
   const [selectedService, setSelectedService] = useState(null);
   const location = useLocation();
   const isServicesPage = location.pathname === "/services";
   const services = SERVICES_DATA || [];
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedService(null);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -300,14 +304,14 @@ export default function ServicesSection() {
                 <div className="mt-8 flex justify-end gap-3">
                   <button
                     type="button"
-                    onClick={() => setSelectedService(null)}
+                    onClick={handleCloseModal}
                     className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
                   >
                     Close
                   </button>
                   <Link
                     to="/contact"
-                    onClick={() => setSelectedService(null)}
+                    onClick={handleCloseModal}
                     className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white transition-all shadow-md bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] active:scale-95 flex items-center justify-center"
                   >
                     Inquire Now
@@ -324,3 +328,5 @@ export default function ServicesSection() {
     </>
   );
 }
+
+export default memo(ServicesSection);
