@@ -1,126 +1,99 @@
-import { BookOpen, Cpu, GraduationCap, Wrench, HelpCircle } from "lucide-react";
-
-export const FAQ_CATEGORIES = [
-  { id: "all", label: "All Questions", icon: HelpCircle },
-  { id: "curriculum", label: "STEM Curriculum", icon: BookOpen },
-  { id: "hardware", label: "Hardware & Kits", icon: Cpu },
-  { id: "training", label: "Teacher Training", icon: GraduationCap },
-  { id: "lab-setup", label: "Lab Setup & Support", icon: Wrench },
-];
-
 export const FAQ_ITEMS = [
   {
-    id: "grade-levels",
-    category: "curriculum",
-    question: "Which grade levels and age groups does the TOMISH STEM curriculum cater to?",
-    summary: "Comprehensive K-12 tracks customized across Primary, Middle, and Senior schools.",
+    id: "programs-offered",
+    question: "What programs does TOMISH offer for schools?",
     answer:
-      "Our curriculum is architected for K-12 students (Grades 1 through 12), split into three structured experiential tiers:\n\n• Primary (Grades 1–5): Foundational visual block coding, algorithmic puzzles, pattern recognition, and unplugged robotics.\n• Middle School (Grades 6–8): Hands-on electronics, visual-to-syntax Python programming, IoT microcontrollers (ESP32/Arduino), sensors, and introductory AI concepts.\n• Senior School (Grades 9–12): Embedded C/C++, Applied Machine Learning & Computer Vision, Cyber Security defenses, and industrial automation prototypes.",
-    tags: ["K-12 Tracks", "NEP 2020 Aligned", "Python & AI"],
-    featured: true,
+      "TOMISH provides structured STEM, Robotics, Artificial Intelligence, and IoT education programs for schools. These include hands-on curriculum integration, school innovation lab setups, seasonal workshops, and teacher enablement programs.",
   },
   {
-    id: "curriculum-alignment",
-    category: "curriculum",
-    question: "Is the TOMISH curriculum aligned with NEP 2020, CBSE, and ICSE frameworks?",
-    summary: "100% compliant with national standards, designed for easy modular integration.",
+    id: "age-groups",
+    question: "What age groups/classes are the programs suitable for?",
     answer:
-      "Yes. All TOMISH course modules are mapped directly to India's National Education Policy (NEP 2020) recommendations on experiential learning, computational thinking, and vocational STEM guidelines. We provide lesson-by-lesson crosswalk charts for CBSE, ICSE, and state boards so schools can integrate modules seamlessly into their regular timetable or activity periods without disrupting core academic pacing.",
-    tags: ["NEP 2020", "CBSE & ICSE", "Credit Compliant"],
-    featured: true,
+      "Our programs cater to K-12 students across Grades 1 through 12. The curriculum is tiered into Primary, Middle, and Senior school tracks, matching each grade's cognitive readiness and academic stage.",
   },
   {
-    id: "student-materials",
-    category: "curriculum",
-    question: "What learning materials and assessment tools are provided for students?",
-    summary: "Illustrated workbooks, digital project portals, milestone rubrics, and certificates.",
+    id: "learning-outcomes",
+    question: "What do students learn through the programs?",
     answer:
-      "Every enrolled student receives access to illustrated physical STEM workbooks, step-by-step project guides, interactive simulations, and a personal maker journal. Assessments are practical and formative—conducted through hands-on milestone rubrics, capstone presentations, and co-branded completion certificates highlighting individual technical proficiencies.",
-    tags: ["Workbooks", "Project Journals", "Certificates"],
+      "Students learn computational thinking, visual block and Python programming, electronic circuit design, sensor integration, and fundamental AI concepts. The focus is on building practical problem-solving skills through real-world projects.",
   },
   {
-    id: "hardware-components",
-    category: "hardware",
-    question: "What specific components and microcontrollers are included in TOMISH Hardware Kits?",
-    summary: "Industrial-grade ESP32, Arduino boards, plug-and-play sensor arrays, and rechargeable power packs.",
+    id: "program-structure",
+    question: "How does TOMISH's Robotics/AI/STEM program work?",
     answer:
-      "Each TOMISH laboratory kit includes high-durability, classroom-grade components:\n\n• Microcontrollers: Dual-core ESP32 Wi-Fi/Bluetooth IoT boards & robust Arduino-compatible controllers.\n• Sensor Arrays: Ultrasonic distance, PIR motion, IR line-trackers, sound, DHT11 temperature/humidity, and light sensors.\n• Actuators & Motors: Precision metal-gear servo motors, high-torque DC motors, and OLED displays.\n• Safe Connectivity: Solderless breadboards, reverse-polarity motor shields, and color-coded jumper bundles.",
-    tags: ["ESP32 & Arduino", "Modular Sensors", "IoT Ready"],
-    featured: true,
+      "The program integrates seamlessly into the school's existing academic timetable or activity periods. We provide structured curriculum modules, hardware kits, lesson plans, and ongoing mentor support throughout the academic year.",
   },
   {
-    id: "safety-and-durability",
-    category: "hardware",
-    question: "Are the hardware components safe and durable for repeated classroom use?",
-    summary: "100% child-safe, 5V low-voltage DC, solderless design with short-circuit protection.",
+    id: "practical-vs-theory",
+    question: "Is the program practical or only theoretical?",
     answer:
-      "Safety and classroom durability are fundamental to our engineering. All components operate at safe low voltages (3.3V to 5V DC) with built-in diode protection against reverse wiring. Sensors and boards are housed in impact-resistant ABS/acrylic protective casing with rounded corners, completely eliminating soldering irons, toxic fumes, and sharp leads from student desks.",
-    tags: ["Child-Safe", "Solderless", "Low Voltage 5V"],
-    featured: true,
+      "The curriculum is entirely hands-on and experiential. Students spend the majority of their time building circuits, programming microcontrollers, assembling robotic mechanisms, and testing working models.",
   },
   {
-    id: "kit-ownership-models",
-    category: "hardware",
-    question: "Does TOMISH provide shared classroom lab kits or individual take-home sets?",
-    summary: "Flexible options: heavy-duty institutional lab bins or individual student maker sets.",
+    id: "robotics-kits",
+    question: "Does TOMISH provide hands-on robotics kits/equipment?",
     answer:
-      "We support both institutional models:\n\n1. Shared Lab Bins: Heavy-duty classroom organization bins with inventory mats designed for 1:2 or 1:3 collaborative student teams.\n2. Student Take-Home Sets: Individual personal maker kits allowing students to build, experiment, and demo inventions at home with family.",
-    tags: ["Shared Lab Bins", "Take-Home Kits", "Flexible Models"],
+      "Yes, TOMISH provides classroom-grade hardware kits including microcontrollers, sensor modules, motors, and safe connection accessories. All equipment operates on low-voltage 5V DC power for safe classroom use.",
   },
   {
-    id: "teacher-training",
-    category: "training",
-    question: "How does TOMISH train school teachers who have no prior robotics or coding background?",
-    summary: "Turnkey 40-hour immersion bootcamps, structured lesson scripts, and continuous mentoring.",
+    id: "customization",
+    question: "Can the program be customized according to our school's requirements?",
     answer:
-      "Our proven Teacher Enablement Program requires zero previous coding background. We provide:\n\n• Initial 40-Hour Bootcamp: Hands-on training on hardware mechanics, software platforms, troubleshooting, and classroom pedagogy.\n• Turnkey Teacher Toolkits: Minute-by-minute lesson plans, presentation slide decks, visual circuit schematics, and complete code repositories.\n• Dedicated Mentor Hotline: Weekly virtual touchpoints and direct access to senior TOMISH engineers for lesson prep and live guidance.",
-    tags: ["Zero Prerequisite", "40-Hour Bootcamp", "Lesson Scripts"],
-    featured: true,
+      "Yes, programs can be tailored to align with your school's board requirements (CBSE, ICSE, or State boards), available timetable slots, and infrastructure preferences.",
   },
   {
-    id: "ongoing-audits",
-    category: "training",
-    question: "What ongoing pedagogical support and auditing do partner schools receive?",
-    summary: "Bi-weekly engineer visits, semester-end audits, and student performance analytics.",
+    id: "program-duration",
+    question: "How long is a typical program/workshop?",
     answer:
-      "We partner with institutions across the full academic year. TOMISH conducts bi-weekly physical visits by certified STEM engineers, periodic teacher refresher sessions, classroom delivery audits, and delivers comprehensive term-end learning analytics to school leadership.",
-    tags: ["Bi-Weekly Visits", "Pedagogy Audits", "Principal Analytics"],
+      "We offer flexible formats ranging from short introductory bootcamps and multi-day workshops to year-long curriculum integrations spanning the full academic calendar.",
   },
   {
-    id: "room-requirements",
-    category: "lab-setup",
-    question: "What room and infrastructure are needed to launch a TOMISH Innovation Lab?",
-    summary: "A standard classroom with power outlets and basic computer/tablet access.",
+    id: "on-campus-delivery",
+    question: "Can TOMISH conduct programs inside our school?",
     answer:
-      "Minimal infrastructure is required from the school. All you need is:\n\n1. Standard classroom space (400–800 sq. ft recommended) with desks and chairs.\n2. Standard power points with surge protection.\n3. Desktop computers or laptops/tablets (1 device per 2–3 students).\n\nTOMISH supplies all hardware kits, storage racks, tool organizers, branded educational wall graphics, and software licenses.",
-    tags: ["Turnkey Setup", "Standard Classroom", "Minimal Tech Needed"],
+      "Yes, all workshops and regular lab sessions can be conducted directly on your school campus. We assist with setting up the physical workspace and organizing the equipment on-site.",
   },
   {
-    id: "setup-timeline",
-    category: "lab-setup",
-    question: "What is the typical timeline from sign-off to full classroom launch?",
-    summary: "Fast 7 to 14 business days for hardware setup, software config, and teacher certification.",
+    id: "instructors-provided",
+    question: "Does TOMISH provide trainers/instructors?",
     answer:
-      "A complete school rollout takes 7 to 14 business days:\n\n• Days 1–3: Hardware logistics dispatch & curriculum scheduling.\n• Days 4–6: Lab installation, storage sorting, and software installation.\n• Days 7–11: Faculty training bootcamps & certification.\n• Day 12 onwards: Student batch launch and hands-on maker sessions!",
-    tags: ["7-14 Days", "Turnkey Rollout", "Fast Deployment"],
-    featured: true,
+      "Yes, TOMISH provides certified STEM trainers to conduct sessions directly, or trains your school faculty through comprehensive enablement workshops with ongoing technical mentorship.",
   },
   {
-    id: "warranty-and-replacements",
-    category: "lab-setup",
-    question: "How does TOMISH handle hardware replacements and ongoing warranties?",
-    summary: "Hassle-free 48-hour part replacements from local regional inventory buffers.",
+    id: "infrastructure-needed",
+    question: "What infrastructure does the school need?",
     answer:
-      "We provide a comprehensive zero-hassle replacement warranty throughout the active academic term. If any sensor, microcontroller board, or motor is damaged or worn down during classroom experiments, our local regional inventory buffer ships a replacement within 48 hours with zero administrative delays.",
-    tags: ["48-Hour Replacement", "Comprehensive Warranty", "Zero Downtime"],
+      "Minimal setup is required: a standard classroom with basic desks, electrical outlets, and access to computers, laptops, or tablets for coding exercises. TOMISH provides all hardware kits, tools, and learning materials.",
   },
   {
-    id: "competitions-and-hackathons",
-    category: "curriculum",
-    question: "Do students get opportunities to participate in robotics competitions and hackathons?",
-    summary: "Direct entry passes and mentoring for regional, national STEM hackathons, and exhibitions.",
+    id: "prior-experience",
+    question: "Is the program suitable for students with no prior coding or robotics experience?",
     answer:
-      "Yes! Enrolled schools receive direct entry access and mentor guidance for state and national robotics championships, hackathons, and the annual TOMISH National Innovation Showcase. We assist students in patent ideation, portfolio documentation, and project demonstrations.",
-    tags: ["National Hackathons", "Maker Faires", "Portfolio Building"],
+      "Yes, our curriculum starts from foundational principles and requires zero prior experience. Step-by-step guidance ensures that every student builds confidence progressively at their own pace.",
+  },
+  {
+    id: "batch-size",
+    question: "How many students can participate in one batch?",
+    answer:
+      "Batch sizes typically accommodate standard classroom groups of 20 to 35 students. Students usually collaborate in small teams of 2 to 3 per kit to encourage teamwork and peer learning.",
+  },
+  {
+    id: "student-certificates",
+    question: "Does TOMISH provide certificates to students?",
+    answer:
+      "Yes, students receive certificates upon successfully completing their workshop modules or year-end capstone project demonstrations.",
+  },
+  {
+    id: "school-partnership",
+    question: "How can a school partner with TOMISH?",
+    answer:
+      "Schools can partner with TOMISH by reaching out through our contact page or scheduling an introductory discussion. Our academic team will assess your requirements and propose a customized rollout plan.",
+  },
+  {
+    id: "request-demo",
+    question: "How can we request a demo or school consultation?",
+    answer:
+      "You can request a free demonstration by filling out the contact form on our website or messaging us via WhatsApp. Our team will schedule an on-site or virtual interactive demo for your school leadership.",
   },
 ];
+
