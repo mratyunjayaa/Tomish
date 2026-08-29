@@ -206,14 +206,70 @@ export const PROBLEM_SOLUTION_OUTCOME = [
 ];
 
 export const PROGRESSION_STEPS = [
-  { step: 1, title: "Curiosity", desc: "Igniting the wonder of how things work" },
-  { step: 2, title: "Knowledge", desc: "Understanding foundational concepts" },
-  { step: 3, title: "Practical Skills", desc: "Wiring circuits & writing real code" },
-  { step: 4, title: "Projects", desc: "Building functional working models" },
-  { step: 5, title: "Problem Solving", desc: "Applying engineering to real needs" },
-  { step: 6, title: "Confidence", desc: "Presenting & defending original ideas" },
-  { step: 7, title: "Opportunities", desc: "Unlocking competitions & careers" },
-  { step: 8, title: "Self-Reliance", desc: "Lifelong capability to create & innovate" }
+  {
+    step: 1,
+    title: "Curiosity",
+    phase: "Spark",
+    desc: "Igniting the wonder of how things work",
+    outcome: "Asking 'How does this work?' with genuine excitement",
+    icon: Sparkles
+  },
+  {
+    step: 2,
+    title: "Knowledge",
+    phase: "Foundation",
+    desc: "Understanding foundational concepts",
+    outcome: "Demystifying programming logic and circuit principles",
+    icon: BookOpen
+  },
+  {
+    step: 3,
+    title: "Practical Skills",
+    phase: "Exploration",
+    desc: "Wiring circuits & writing real code",
+    outcome: "Hands-on assembly of microcontrollers and sensors",
+    icon: Cpu
+  },
+  {
+    step: 4,
+    title: "Projects",
+    phase: "Creation",
+    desc: "Building functional working models",
+    outcome: "Deploying automated rovers and smart IoT prototypes",
+    icon: Bot
+  },
+  {
+    step: 5,
+    title: "Problem Solving",
+    phase: "Application",
+    desc: "Applying engineering to real needs",
+    outcome: "Tackling local agriculture, energy, and community needs",
+    icon: Compass
+  },
+  {
+    step: 6,
+    title: "Confidence",
+    phase: "Mastery",
+    desc: "Presenting & defending original ideas",
+    outcome: "Communicating solutions with pride and technical depth",
+    icon: Award
+  },
+  {
+    step: 7,
+    title: "Opportunities",
+    phase: "Expansion",
+    desc: "Unlocking competitions & careers",
+    outcome: "Representing schools at robotics expos and hackathons",
+    icon: Rocket
+  },
+  {
+    step: 8,
+    title: "Self-Reliance",
+    phase: "Autonomy",
+    desc: "Lifelong capability to create & innovate",
+    outcome: "Independent creators driving India's tech future",
+    icon: TrendingUp
+  }
 ];
 
 export const TECH_ORBIT_NODES = [

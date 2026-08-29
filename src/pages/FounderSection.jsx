@@ -517,7 +517,13 @@ function FounderSection() {
           className="relative w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/80"
         >
           <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12">
-            <div className="text-center max-w-3xl mx-auto space-y-3">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4 }}
+              className="text-center max-w-3xl mx-auto space-y-3"
+            >
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-secondary,#b9d7ea)] bg-[var(--color-secondary,#b9d7ea)]/15 text-[var(--color-primary,#0a61af)] text-xs font-mono font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Continuous Growth Arc</span>
@@ -531,7 +537,7 @@ function FounderSection() {
               <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto">
                 How systematic hands-on experimentation transforms innate wonder into lasting creative autonomy.
               </p>
-            </div>
+            </motion.div>
 
             {/* 8-Step Visual Progression Component */}
             <SkillProgressionBar />
