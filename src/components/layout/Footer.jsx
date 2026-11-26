@@ -1,45 +1,34 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { 
-  BotMessageSquare, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  ArrowUp,
-  Sparkles,
-  ChevronRight,
-  BookOpen,
-  ShieldCheck,
-  Headphones
-} from "lucide-react";
+import { BotMessageSquare, Mail, Phone, MapPin, Clock, ArrowUp } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaFacebookF, FaYoutube } from "react-icons/fa6";
 
 const WHATSAPP_NUMBER = "9478070741";
+const CURRENT_YEAR = new Date().getFullYear();
 
 const NAVIGATION_LINKS = [
   { label: "Home", path: "/" },
-  { label: "STEM Programs", path: "/services" },
-  { label: "About TOMISH", path: "/about" },
+  { label: "Programs", path: "/services" },
   { label: "Innovation Labs", path: "/features" },
-  { label: "Latest Updates", path: "/news" },
-  { label: "Book a Demo", path: "/contact" },
+  { label: "About TOMISH", path: "/about" },
+  { label: "News & Updates", path: "/news" },
+  { label: "Careers", path: "/careers" },
+  { label: "Book a School Demo", path: "/contact" },
 ];
 
-const RESOURCE_LINKS = [
-  { label: "Robotics & AI Curriculum", path: "/services" },
-  { label: "IoT & Embedded Tracks", path: "/services" },
-  { label: "Teacher Training & Audits", path: "/services" },
-  { label: "School Lab Setup Guidelines", path: "/features" },
-  { label: "Student Project Showcase", path: "/features" },
+const PROGRAM_LINKS = [
+  { label: "Robotics & AI", path: "/services" },
+  { label: "Internet of Things (IoT)", path: "/services" },
+  { label: "Coding & Web Development", path: "/services" },
+  { label: "Teacher Training & Audits", path: "/features" },
   { label: "Institutional FAQs", path: "/#faq" },
 ];
 
 const SOCIAL_LINKS = [
-  { icon: FaInstagram, href: "https://www.instagram.com/tomish.in", label: "Instagram" },
-  { icon: FaLinkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: FaFacebookF, href: "https://facebook.com", label: "Facebook" },
-  { icon: FaYoutube, href: "https://youtube.com", label: "YouTube" },
+  { icon: FaInstagram, href: "https://www.instagram.com/tomish.in", label: "TOMISH on Instagram" },
+  { icon: FaLinkedin, href: "https://linkedin.com", label: "TOMISH on LinkedIn" },
+  { icon: FaFacebookF, href: "https://facebook.com", label: "TOMISH on Facebook" },
+  { icon: FaYoutube, href: "https://youtube.com", label: "TOMISH on YouTube" },
 ];
 
 function Footer() {
@@ -47,245 +36,149 @@ function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="relative w-full bg-slate-100/80 text-slate-600 font-sans border-t border-slate-200/80 overflow-hidden">
-      
-      {/* Subtle Background Glow Spheres using Theme Tokens */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-[450px] w-[450px] rounded-full bg-[var(--color-primary,#0a61af)]/5 blur-[140px]" />
-      <div 
-        className="pointer-events-none absolute -bottom-40 -right-40 h-[450px] w-[450px] rounded-full bg-[var(--color-accent,#4381b0)]/5 blur-[140px]" 
-      />
-      
-      {/* Grid Pattern Overlay */}
-      <div 
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(rgba(10, 97, 175, 0.4) 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Main Footer Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        
-        {/* Top Feature Highlight Pill */}
-        <div className="mb-12 pb-8 border-b border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3.5 text-left">
-            <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-[var(--color-primary,#0a61af)] shadow-xs">
-              <Sparkles className="w-5 h-5 text-[var(--color-primary,#0a61af)]" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-900">
-                Empowering Over 50+ Partner Schools &amp; 1,000+ Students
-              </p>
-              <p className="text-xs text-slate-600">
-                End-to-end curriculum design, certified teacher training, and hardware lab implementations across India.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/contact"
-              className="px-5 py-2.5 rounded-xl bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] text-white text-xs sm:text-sm font-semibold shadow-md shadow-[var(--color-primary,#0a61af)]/20 transition-all active:scale-95 flex items-center gap-2"
-            >
-              <Headphones className="w-4 h-4" />
-              <span>Request School Demo</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* 4-Column Professional Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-200/80">
-          
-          {/* Column 1: Brand & Mission (4 cols on lg) */}
-          <div className="lg:col-span-4 space-y-4 sm:pr-4">
+    <footer className="w-full bg-navy text-slate-300 font-sans border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          {/* Brand & Mission */}
+          <div className="lg:col-span-4 space-y-4">
             <Link
               to="/"
-              aria-label="TOMISH Solutions Homepage"
-              className="flex items-center gap-2.5 font-sans group inline-flex"
+              aria-label="TOMISH Homepage"
+              className="inline-flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
-              <BotMessageSquare className="h-7 w-7 text-accent shrink-0 sm:h-8 sm:w-8 transition-transform group-hover:scale-105" />
-              <div className="flex flex-col leading-tight">
-                <span className="text-lg font-extrabold tracking-tight text-[var(--color-primary,#0a61af)] sm:text-xl">
-                  TOMISH
-                </span>
-                <span className="-mt-1 ml-1 text-[9px] font-medium tracking-widest text-slate-500 uppercase">
-                  Solutions
-                </span>
-              </div>
+              <BotMessageSquare className="h-6 w-6 text-secondary shrink-0" aria-hidden="true" />
+              <span className="text-lg font-bold tracking-tight text-white">
+                TOMISH
+              </span>
             </Link>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm font-sans">
-              Pioneering practical STEM, AI, Robotics, and IoT education for schools. Delivering experiential learning frameworks that inspire the next generation of engineers and creators.
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+              Practical AI, Robotics, IoT, and STEM lab programs built for K–12 schools across India, combining hands-on hardware kits with trained educators.
             </p>
 
-            <div className="pt-2">
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 block mb-2.5">
-                Connect With Us
-              </span>
-              <div className="flex items-center gap-2.5">
-                {SOCIAL_LINKS.map((social, idx) => (
+            <div className="flex items-center gap-2.5 pt-1">
+              {SOCIAL_LINKS.map((social) => {
+                const Icon = social.icon;
+                return (
                   <a
-                    key={idx}
+                    key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-white hover:bg-[var(--color-primary,#0a61af)] hover:border-[var(--color-primary,#0a61af)] transition-all duration-200 active:scale-95 shadow-xs flex items-center justify-center"
+                    className="p-2.5 rounded-lg bg-navy-light border border-white/10 text-slate-300 hover:text-white hover:border-secondary/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                   >
-                    <social.icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4" />
                   </a>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </div>
 
-          {/* Column 2: Navigation Section (2 cols on lg) */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <h3 className="text-xs sm:text-sm font-bold tracking-wider text-slate-900 font-mono uppercase">
-                Navigation
-              </h3>
-            </div>
-            <div className="w-8 h-0.5 bg-[var(--color-primary,#0a61af)] rounded-full -mt-2" />
-            
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 font-sans">
-              {NAVIGATION_LINKS.map((link, index) => (
-                <li key={index}>
-                  <Link 
-                    to={link.path} 
-                    className="hover:text-[var(--color-primary,#0a61af)] transition-colors flex items-center gap-1.5 py-0.5 group"
-                  >
-                    <ChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[var(--color-primary,#0a61af)] group-hover:translate-x-0.5 transition-all" />
-                    <span>{link.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Resources Section (3 cols on lg) */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[var(--color-primary,#0a61af)]" />
-              <h3 className="text-xs sm:text-sm font-bold tracking-wider text-slate-900 font-mono uppercase">
-                Resources
-              </h3>
-            </div>
-            <div className="w-8 h-0.5 bg-[var(--color-primary,#0a61af)] rounded-full -mt-2" />
-
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 font-sans">
-              {RESOURCE_LINKS.map((item, index) => (
-                <li key={index}>
-                  <Link 
-                    to={item.path} 
-                    className="hover:text-[var(--color-primary,#0a61af)] transition-colors flex items-center gap-1.5 py-0.5 group"
-                  >
-                    <ChevronRight className="w-3 h-3 text-slate-400 group-hover:text-[var(--color-primary,#0a61af)] group-hover:translate-x-0.5 transition-all" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Contact Information Section (3 cols on lg) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs sm:text-sm font-bold tracking-wider text-slate-900 font-mono uppercase">
-              Contact Us
+          {/* Site Navigation */}
+          <div className="lg:col-span-2 space-y-3.5">
+            <h3 className="text-sm font-semibold text-white">
+              Navigation
             </h3>
-            <div className="w-8 h-0.5 bg-[var(--color-primary,#0a61af)] rounded-full -mt-2" />
-            
-            <div className="space-y-3 text-xs sm:text-sm text-slate-600 font-sans">
-              <a 
-                href="mailto:info@tomish.in" 
-                className="flex items-center gap-3 hover:text-[var(--color-primary,#0a61af)] transition-colors group"
+            <ul className="space-y-2.5 text-sm">
+              {NAVIGATION_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.path}
+                    className="text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Programs & Guides */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-sm font-semibold text-white">
+              Programs &amp; Support
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {PROGRAM_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.path}
+                    className="text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Details */}
+          <div className="lg:col-span-3 space-y-3.5">
+            <h3 className="text-sm font-semibold text-white">
+              Contact Information
+            </h3>
+            <div className="space-y-3 text-sm text-slate-300">
+              <a
+                href="mailto:info@tomish.in"
+                className="flex items-center gap-2.5 hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
               >
-                <div className="p-2 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:text-[var(--color-primary,#0a61af)] group-hover:border-[var(--color-primary,#0a61af)]/40 shadow-xs shrink-0 transition-colors">
-                  <Mail className="w-4 h-4" />
-                </div>
+                <Mail className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
                 <span className="break-all">info@tomish.in</span>
               </a>
 
-              <a 
-                href={`https://wa.me/${WHATSAPP_NUMBER}`} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="flex items-center gap-3 hover:text-[var(--color-primary,#0a61af)] transition-colors group"
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
               >
-                <div className="p-2 rounded-lg bg-white border border-slate-200 text-slate-500 group-hover:text-[var(--color-primary,#0a61af)] group-hover:border-[var(--color-primary,#0a61af)]/40 shadow-xs shrink-0 transition-colors">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <span>+91 - {WHATSAPP_NUMBER}</span>
+                <Phone className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
+                <span>+91 {WHATSAPP_NUMBER}</span>
               </a>
 
-              <div className="flex items-start gap-3 text-slate-600">
-                <div className="p-2 rounded-lg bg-white border border-slate-200 text-slate-500 shadow-xs shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <span className="text-xs leading-relaxed">
-                  Lucknow - 226010, Uttar Pradesh, India
-                </span>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Lucknow - 226010, Uttar Pradesh, India</span>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Mon–Sat, 09:00 AM – 05:00 PM IST</span>
               </div>
             </div>
-
-            {/* Operating Hours Card */}
-            <div className="mt-4 p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-xs space-y-1.5 font-sans">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
-                  <Clock className="w-3.5 h-3.5 text-[var(--color-primary,#0a61af)]" />
-                  <span>Lab Hours</span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Mon-Sat
-                </span>
-              </div>
-              <p className="text-xs text-slate-600">
-                09:00 AM – 05:00 PM IST
-              </p>
-            </div>
           </div>
-
         </div>
 
-        {/* Bottom Sub-Footer Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-sans">
-          
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>
-              © {currentYear} <span className="text-slate-900 font-semibold">TOMISH Solutions</span>. All rights reserved.
-            </p>
-            <div className="hidden sm:block text-slate-300">•</div>
-            <div className="flex items-center gap-3 text-[11px] text-slate-500">
-              <Link to="/news" className="hover:text-slate-800 transition-colors">Privacy Policy</Link>
-              <span>•</span>
-              <Link to="/news" className="hover:text-slate-800 transition-colors">Terms of Service</Link>
-              <span>•</span>
-              <Link to="/news" className="hover:text-slate-800 transition-colors">Refund Policy</Link>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
+            <p>© {CURRENT_YEAR} TOMISH Solutions. All rights reserved.</p>
+            <div className="flex items-center gap-3">
+              <Link to="/news" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/news" className="hover:text-white transition-colors">
+                Terms of Service
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/news" className="hover:text-white transition-colors">
+                Refund Policy
+              </Link>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden md:flex items-center gap-1 text-[11px] text-slate-500">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Certified STEM Partner</span>
-            </div>
-            
-            <button
-              onClick={scrollToTop}
-              aria-label="Scroll to top of page"
-              className="p-3 rounded-xl bg-white hover:bg-[var(--color-primary,#0a61af)] border border-slate-200 text-slate-700 hover:text-white shadow-xs transition-all duration-200 active:scale-90 cursor-pointer flex items-center justify-center"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
-          </div>
-
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top of page"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-navy-light border border-white/15 text-slate-200 hover:text-white hover:border-secondary/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
-
       </div>
     </footer>
   );

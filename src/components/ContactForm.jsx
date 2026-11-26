@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Send, CheckCircle2, AlertCircle, ChevronDown } from "lucide-react";
 import SEO from "./common/SEO";
+import { sanitizeInput, validateForm } from "../utils/contactValidation";
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -18,24 +19,22 @@ const contactSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Book Free Demo",
+          "name": "Book a School Demo",
           "item": "https://tomish.in/contact"
         }
       ]
     },
     {
       "@type": "ContactPage",
-      "name": "Book a Free Demo | Partner with TOMISH STEM Labs",
+      "name": "Book a School Demo | Partner with TOMISH STEM Labs",
       "url": "https://tomish.in/contact",
       "description": "Schedule a personalized STEM, AI, and Robotics lab demo for your school or institution. Connect with our education experts today."
     }
   ]
 };
 
-// Webhook endpoint configuration for easy backend migration
 const SCRIPT_WEBHOOK_URL = import.meta.env.VITE_SCRIPT_WEBHOOK || "";
 
-// Static Services List
 const SERVICES_LIST = [
   "AI & Machine Learning",
   "Robotics & Automation",
@@ -44,7 +43,6 @@ const SERVICES_LIST = [
   "STEM Innovation Lab",
 ];
 
-// Initial Form State Definition
 const INITIAL_FORM_STATE = {
   fullName: "",
   email: "",
@@ -56,59 +54,10 @@ const INITIAL_FORM_STATE = {
   message: "",
 };
 
-// Initial Status State Definition
 const INITIAL_STATUS_STATE = {
   loading: false,
   success: false,
   error: "",
-};
-
-/**
- * Sanitizes input string to prevent CSV/Excel Injection and basic XSS attacks.
- */
-const sanitizeInput = (input) => {
-  if (typeof input !== "string") return "";
-
-  let sanitized = input.trim();
-
-  // Prevent Excel / CSV Formula Injection
-  if (/^[=+\-@\t\r]/.test(sanitized)) {
-    sanitized = `'${sanitized}`;
-  }
-
-  // Strip potential HTML script tags for basic XSS prevention
-  sanitized = sanitized.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "");
-
-  return sanitized;
-};
-
-/**
- * Validates form input fields including email format and Indian phone numbers.
- */
-const validateForm = (data) => {
-  const { fullName, email, phone, schoolName, city, schoolAddress, selectedService } = data;
-
-  if (!fullName.trim()) return "Full Name is required.";
-  
-  // Email Validation Regular Expression
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email.trim() || !emailRegex.test(email.trim())) {
-    return "Please enter a valid email address.";
-  }
-
-  // Indian Phone Number Validation
-  const phoneClean = phone.replace(/[\s\-()]/g, "");
-  const indianPhoneRegex = /^(?:\+91|0)?[6-9]\d{9}$/;
-  if (!phoneClean || !indianPhoneRegex.test(phoneClean)) {
-    return "Please enter a valid 10-digit Indian phone number.";
-  }
-
-  if (!schoolName.trim()) return "School Name is required.";
-  if (!city.trim()) return "City is required.";
-  if (!schoolAddress.trim()) return "School Address is required.";
-  if (!selectedService.trim()) return "Please select a service for the call.";
-
-  return null;
 };
 
 export default function ContactForm() {
@@ -117,37 +66,26 @@ export default function ContactForm() {
   const location = useLocation();
   const isContactPage = location.pathname === "/contact";
 
-  /**
-   * Reusable form reset function
-   */
   const resetForm = () => {
     setFormData(INITIAL_FORM_STATE);
     setStatus(INITIAL_STATUS_STATE);
   };
 
-  /**
-   * Optimized input change handler
-   */
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-    
-    // Clear existing error state on typing
+
     if (status.error) {
       setStatus((prev) => ({ ...prev, error: "" }));
     }
   };
 
-  /**
-   * Form submission handler
-   */
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // 1. Validate Form Fields
     const validationError = validateForm(formData);
     if (validationError) {
       setStatus({ loading: false, success: false, error: validationError });
@@ -165,7 +103,6 @@ export default function ContactForm() {
 
     setStatus({ loading: true, success: false, error: "" });
 
-    // 2. Sanitize Data Payload
     const sanitizedPayload = {
       fullName: sanitizeInput(formData.fullName),
       email: sanitizeInput(formData.email),
@@ -178,7 +115,6 @@ export default function ContactForm() {
       submittedAt: new Date().toISOString(),
     };
 
-    // 3. Submit Data to Endpoint
     try {
       const response = await fetch(SCRIPT_WEBHOOK_URL, {
         method: "POST",
@@ -192,10 +128,8 @@ export default function ContactForm() {
         throw new Error(`Server responded with status ${response.status}`);
       }
 
-      // Show success state and reset input fields
       setStatus({ loading: false, success: true, error: "" });
       setFormData(INITIAL_FORM_STATE);
-
     } catch (err) {
       if (import.meta.env.DEV) {
         console.error("Submission Error:", err);
@@ -209,236 +143,265 @@ export default function ContactForm() {
     }
   };
 
+  const inputClasses =
+    "w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors text-sm";
+
   return (
     <>
       {isContactPage && (
         <SEO
-          title="Contact TOMISH | Technology Solutions"
+          title="Book a School Demo | TOMISH"
           description="Schedule a personalized STEM, AI, and Robotics lab demo for your school or institution. Connect with our education experts today."
           canonicalPath="/contact"
           schema={contactSchema}
         />
       )}
-      <section id="contact" className="relative w-full py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 font-sans text-slate-800 overflow-hidden border-t border-slate-200/60">
-        
-        {/* Background Animated Glow Blobs */}
-        <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[var(--color-primary,#0a61af)]/10 blur-[130px]" />
-        <div 
-          className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[var(--color-accent,#4381b0)]/10 blur-[130px]" 
-        />
 
-        {/* Grid Overlay Texture */}
-        <div 
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(rgba(10, 97, 175, 0.5) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
-
-        <div className="relative z-10 max-w-4xl mx-auto">
-          
-          {/* Header */}
-          <div className="text-center mb-10 space-y-3">
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white font-sans text-slate-800"
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10 space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              School Consultation
+            </p>
             {isContactPage ? (
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[var(--color-primary,#0a61af)]">
-                Book Your Free Demo
+              <h1
+                id="contact-heading"
+                className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-navy"
+              >
+                Book a School Demo
               </h1>
             ) : (
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-[var(--color-primary,#0a61af)]">
-                Book Your Free Demo
+              <h2
+                id="contact-heading"
+                className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-navy"
+              >
+                Book a School Demo
               </h2>
             )}
-            <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed font-sans">
-              Experience the future of education. Schedule a personalized demo tailored to your school's needs.
+            <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+              Schedule an on-campus or virtual demonstration tailored to your school&apos;s grade levels and lab goals.
             </p>
           </div>
 
-        {/* Form Container */}
-        <div className="relative rounded-3xl bg-white p-6 sm:p-10 border border-slate-200/80 shadow-xl">
-          
-          {status.success ? (
-            <div className="py-12 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[var(--color-primary,#0a61af)]/10 text-[var(--color-primary,#0a61af)] border border-[var(--color-primary,#0a61af)]/25 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-8 h-8" />
+          <div className="rounded-xl bg-slate-50 p-6 sm:p-10 border border-slate-200 shadow-xs">
+            {status.success ? (
+              <div className="py-10 text-center space-y-4">
+                <div className="w-14 h-14 rounded-xl bg-surface-tint text-primary border border-secondary flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
+                </div>
+                <h3 className="text-2xl font-bold text-navy font-serif">
+                  Demo Request Submitted
+                </h3>
+                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                  Thank you for reaching out. Our academic implementation team at TOMISH will contact you shortly to confirm your slot.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="mt-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  Book Another Demo
+                </button>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 font-serif">
-                Demo Request Submitted!
-              </h3>
-              <p className="text-sm text-slate-600 max-w-md mx-auto">
-                Thank you for reaching out. Our team at Tomish Solution will contact you shortly to confirm your scheduled slot.
-              </p>
-              <button
-                onClick={resetForm}
-                className="mt-4 px-6 py-2.5 rounded-xl bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] text-white text-sm font-semibold transition-all shadow-md active:scale-95"
-              >
-                Book Another Demo
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              
-              {status.error && (
-                <div className="p-4 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 flex items-center gap-3 text-sm">
-                  <AlertCircle className="w-5 h-5 shrink-0 text-[var(--color-primary,#0a61af)]" />
-                  <span>{status.error}</span>
-                </div>
-              )}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {status.error && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-900 flex items-center gap-3 text-sm"
+                  >
+                    <AlertCircle className="w-5 h-5 shrink-0 text-red-700" aria-hidden="true" />
+                    <span>{status.error}</span>
+                  </div>
+                )}
 
-              {/* Row 1: Full Name & Email */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    <span className="text-[var(--color-primary,#0a61af)]">•</span> Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    required
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    placeholder="Enter full name"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    <span className="text-[var(--color-primary,#0a61af)]">•</span> Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="name@school.com"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Phone Number */}
-              <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                  <span className="text-[var(--color-primary,#0a61af)]">•</span> Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+91 9876543210"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                />
-              </div>
-
-              {/* Row 3: School Name & City */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    School Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="schoolName"
-                    required
-                    value={formData.schoolName}
-                    onChange={handleChange}
-                    placeholder="Springfield High School"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    City *
-                  </label>
-                  <input
-                    type="text"
-                    name="city"
-                    required
-                    value={formData.city}
-                    onChange={handleChange}
-                    placeholder="e.g. Nawanshahr"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                  />
-                </div>
-              </div>
-
-              {/* Row 4: School Address & Schedule Call For Dropdown */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    School Address *
-                  </label>
-                  <input
-                    type="text"
-                    name="schoolAddress"
-                    required
-                    value={formData.schoolAddress}
-                    onChange={handleChange}
-                    placeholder="123 Education Street, Suite 100"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                    Schedule Call For *
-                  </label>
-                  <div className="relative">
-                    <select
-                      name="selectedService"
-                      required
-                      value={formData.selectedService}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 pr-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm appearance-none cursor-pointer"
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-fullName"
+                      className="block text-xs font-semibold text-navy mb-1.5"
                     >
-                      <option value="" disabled>Select Option</option>
-                      {SERVICES_LIST.map((service, idx) => (
-                        <option key={idx} value={service} className="bg-white text-slate-900">
-                          {service}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+                      Full Name *
+                    </label>
+                    <input
+                      id="contact-fullName"
+                      type="text"
+                      name="fullName"
+                      required
+                      value={formData.fullName}
+                      onChange={handleChange}
+                      placeholder="Enter full name"
+                      className={inputClasses}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold text-navy mb-1.5"
+                    >
+                      Email Address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="name@school.com"
+                      className={inputClasses}
+                    />
                   </div>
                 </div>
-              </div>
 
-              {/* Additional Message */}
-              <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 mb-2">
-                  Additional Message (Optional)
-                </label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell us about your specific requirements, preferred demo time, or any questions you have..."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[var(--color-primary,#0a61af)] focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] transition-all text-sm resize-none"
-                />
-              </div>
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="block text-xs font-semibold text-navy mb-1.5"
+                  >
+                    Phone Number *
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 9876543210"
+                    className={inputClasses}
+                  />
+                </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={status.loading}
-                className="w-full py-3.5 px-6 rounded-xl bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] text-white font-semibold shadow-lg shadow-[var(--color-primary,#0a61af)]/25 transition-all duration-300 flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50"
-              >
-                <span>{status.loading ? "Submitting..." : "Submit Demo Request"}</span>
-                <Send className="w-4 h-4" />
-              </button>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-schoolName"
+                      className="block text-xs font-semibold text-navy mb-1.5"
+                    >
+                      School Name *
+                    </label>
+                    <input
+                      id="contact-schoolName"
+                      type="text"
+                      name="schoolName"
+                      required
+                      value={formData.schoolName}
+                      onChange={handleChange}
+                      placeholder="Enter school or institution name"
+                      className={inputClasses}
+                    />
+                  </div>
 
-            </form>
-          )}
+                  <div>
+                    <label
+                      htmlFor="contact-city"
+                      className="block text-xs font-semibold text-navy mb-1.5"
+                    >
+                      City *
+                    </label>
+                    <input
+                      id="contact-city"
+                      type="text"
+                      name="city"
+                      required
+                      value={formData.city}
+                      onChange={handleChange}
+                      placeholder="e.g. Lucknow"
+                      className={inputClasses}
+                    />
+                  </div>
+                </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-schoolAddress"
+                      className="block text-xs font-semibold text-navy mb-1.5"
+                    >
+                      School Address *
+                    </label>
+                    <input
+                      id="contact-schoolAddress"
+                      type="text"
+                      name="schoolAddress"
+                      required
+                      value={formData.schoolAddress}
+                      onChange={handleChange}
+                      placeholder="Campus street address"
+                      className={inputClasses}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-selectedService"
+                      className="block text-xs font-semibold text-navy mb-1.5"
+                    >
+                      Program Interest *
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="contact-selectedService"
+                        name="selectedService"
+                        required
+                        value={formData.selectedService}
+                        onChange={handleChange}
+                        className={`${inputClasses} pr-10 appearance-none cursor-pointer`}
+                      >
+                        <option value="" disabled>
+                          Select a program
+                        </option>
+                        {SERVICES_LIST.map((service) => (
+                          <option key={service} value={service}>
+                            {service}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-semibold text-navy mb-1.5"
+                  >
+                    Additional Notes (Optional)
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Share your preferred demo date, grade levels, or infrastructure questions..."
+                    className={`${inputClasses} resize-none`}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={status.loading}
+                  className="w-full py-3 px-6 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <span>{status.loading ? "Submitting..." : "Book a School Demo"}</span>
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
-  </>
+      </section>
+    </>
   );
 }

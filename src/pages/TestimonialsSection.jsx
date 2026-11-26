@@ -1,61 +1,45 @@
 import React, { useState, useEffect, useCallback, memo } from "react";
-import { motion } from "framer-motion";
-import { Star, Quote, ArrowLeft, ArrowRight } from "lucide-react";
+import { Quote, ArrowLeft, ArrowRight } from "lucide-react";
 import { testimonialsData } from "../constants/testimonialsData";
 
 const TestimonialCard = memo(function TestimonialCard({ testimonial }) {
   return (
-    <div className="w-full md:w-1/3 shrink-0 px-3 sm:px-4">
-      <motion.div
-        whileHover={{ y: -6, transition: { duration: 0.2 } }}
-        className="h-full bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md flex flex-col justify-between relative group hover:border-[var(--color-primary,#0a61af)]/60 hover:shadow-xl transition-all duration-300"
-      >
-        <div>
-          {/* Rating & Quote Watermark */}
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-1 text-[var(--color-accent,#4381b0)]">
-              {[...Array(testimonial.rating || 5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-[var(--color-accent,#4381b0)] stroke-[var(--color-accent,#4381b0)]" />
-              ))}
-            </div>
-            <Quote className="w-8 h-8 text-slate-200 group-hover:text-[var(--color-accent,#4381b0)] transition-colors" />
-          </div>
+    <article className="h-full bg-white rounded-xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between">
+      <div>
+        <Quote className="w-6 h-6 text-secondary mb-4" aria-hidden="true" />
+        <p className="text-sm leading-relaxed text-slate-700 mb-6 font-sans">
+          &ldquo;{testimonial.quote}&rdquo;
+        </p>
+      </div>
 
-          {/* Quote Text */}
-          <p className="text-xs sm:text-sm italic leading-relaxed text-slate-600 mb-8 font-sans">
-            "{testimonial.quote}"
-          </p>
-        </div>
-
-        {/* Author Details */}
-        <div className="border-t border-slate-100 pt-4">
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[var(--color-primary,#0a61af)] transition-colors">
-            {testimonial.name}
-          </h3>
-          <p className="text-xs text-[var(--color-accent,#4381b0)] mt-0.5 font-medium">
-            {testimonial.role}
-          </p>
-        </div>
-      </motion.div>
-    </div>
+      <div className="border-t border-slate-100 pt-4">
+        <h3 className="text-sm font-bold text-navy">
+          {testimonial.name}
+        </h3>
+        <p className="text-xs text-slate-600 mt-0.5 leading-snug">
+          {testimonial.role}
+        </p>
+      </div>
+    </article>
   );
 });
 
 function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [itemsPerPage, setItemsPerPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(3);
 
   const testimonials = testimonialsData || [];
   const totalItems = testimonials.length;
-  const maxIndex = Math.max(0, totalItems - itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
-  // Track window resize safely for responsive slide steps
   useEffect(() => {
     const updateItemsPerPage = () => {
-      const perPage = window.innerWidth >= 768 ? 3 : 1;
+      const perPage = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
       setItemsPerPage(perPage);
-      setCurrentIndex((prev) => Math.min(prev, Math.max(0, totalItems - perPage)));
+      setCurrentPage((prev) => {
+        const nextTotalPages = Math.max(1, Math.ceil(totalItems / perPage));
+        return Math.min(prev, nextTotalPages - 1);
+      });
     };
 
     updateItemsPerPage();
@@ -64,120 +48,94 @@ function TestimonialsSection() {
   }, [totalItems]);
 
   const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  }, [maxIndex]);
+    setCurrentPage((prev) => (prev + 1 >= totalPages ? 0 : prev + 1));
+  }, [totalPages]);
 
   const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  }, [maxIndex]);
+    setCurrentPage((prev) => (prev <= 0 ? totalPages - 1 : prev - 1));
+  }, [totalPages]);
 
-  // Auto-play timer
-  useEffect(() => {
-    if (isHovered || maxIndex <= 0) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 4500);
-
-    return () => clearInterval(interval);
-  }, [isHovered, maxIndex]);
+  const startIndex = currentPage * itemsPerPage;
+  const visibleTestimonials = testimonials.slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <section className="relative w-full py-16 sm:py-20 px-4 sm:px-8 md:px-12 bg-slate-50/60 font-sans text-slate-800 overflow-hidden border-t border-slate-200/80">
-      
-      {/* Background Animated Subtle Theme Glows */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[var(--color-primary,#0a61af)]/10 blur-[130px]" />
-      <div 
-        className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[var(--color-accent,#4381b0)]/10 blur-[130px]" 
-      />
-
-      {/* Grid Pattern Texture */}
-      <div 
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(rgba(10, 97, 175, 0.5) 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      <div className="mx-auto max-w-7xl relative z-10">
-        
-        {/* Header */}
-        <div className="mx-auto max-w-2xl text-center mb-10 sm:mb-14">
-          <span className="text-xs font-mono uppercase tracking-widest px-3.5 py-1.5 rounded-full border border-[var(--color-accent,#4381b0)]/40 text-[var(--color-primary,#0a61af)] bg-white shadow-xs inline-block mb-3 font-semibold">
-            Testimonials
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-serif text-[var(--color-primary,#0a61af)]">
-            Voices of Transformation
-          </h2>
-          <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-            Hear from the educators, partners, and students who experience our impact firsthand.
-          </p>
-        </div>
-
-        {/* Carousel Container */}
-        <div
-          className="relative w-full"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* Smooth Sliding Track */}
-          <div className="overflow-hidden py-4">
-            <motion.div
-              className="flex transition-transform duration-500 ease-out"
-              style={{
-                transform: `translateX(-${currentIndex * (100 / itemsPerPage)}%)`,
-              }}
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white font-sans border-b border-slate-200"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              School Leadership &amp; Parent Feedback
+            </p>
+            <h2
+              id="testimonials-heading"
+              className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-navy"
             >
-              {testimonials.map((testimonial, idx) => (
-                <TestimonialCard
-                  key={testimonial.id || idx}
-                  testimonial={testimonial}
-                />
-              ))}
-            </motion.div>
+              Voices from Partner Schools
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Feedback from school principals and parents across India running TOMISH programs.
+            </p>
           </div>
 
-          {/* Centered Navigation Buttons */}
-          {totalItems > 1 && (
-            <div className="flex items-center justify-center gap-4 mt-8">
-              <button
-                onClick={handlePrev}
-                aria-label="Previous testimonial"
-                className="w-11 h-11 rounded-full bg-white hover:bg-[var(--color-primary,#0a61af)] border border-slate-200 text-slate-700 hover:text-white flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-
-              <button
-                onClick={handleNext}
-                aria-label="Next testimonial"
-                className="w-11 h-11 rounded-full bg-white hover:bg-[var(--color-primary,#0a61af)] border border-slate-200 text-slate-700 hover:text-white flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md"
-              >
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
-          )}
-
-          {/* Pagination Indicators / Dots */}
-          {maxIndex > 0 && (
-            <div className="flex items-center justify-center gap-2 mt-5">
-              {Array.from({ length: maxIndex + 1 }).map((_, index) => (
+          {totalPages > 1 && (
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-xs font-medium text-slate-500 tabular-nums">
+                {currentPage + 1} / {totalPages}
+              </span>
+              <div className="flex items-center gap-2">
                 <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-[var(--color-primary,#0a61af)] ${
-                    currentIndex === index
-                      ? "w-7 bg-[var(--color-primary,#0a61af)]"
-                      : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                />
-              ))}
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous testimonial"
+                  className="w-10 h-10 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-navy flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next testimonial"
+                  className="w-10 h-10 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-navy flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
-
         </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleTestimonials.map((testimonial, idx) => (
+            <TestimonialCard
+              key={testimonial.id || startIndex + idx}
+              testimonial={testimonial}
+            />
+          ))}
+        </div>
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 mt-7">
+            {Array.from({ length: totalPages }).map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setCurrentPage(index)}
+                aria-label={`Show testimonial page ${index + 1}`}
+                aria-current={currentPage === index ? "true" : undefined}
+                className={`h-2 rounded-full transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  currentPage === index
+                    ? "w-6 bg-primary"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

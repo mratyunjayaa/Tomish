@@ -1,6 +1,5 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
 import {
   UserPlus,
   UserCheck,
@@ -9,210 +8,147 @@ import {
   ClipboardCheck,
   BarChart3,
   ArrowRight,
-  Sparkles,
   CheckCircle2,
 } from "lucide-react";
-import CircularProcessWheel from "../components/common/CircularProcessWheel";
 
-// Steps Data with tags for enhanced visual storytelling
-const stepsData = [
+const PARTNERSHIP_STEPS = [
   {
     id: 1,
     stepNumber: "01",
-    phase: "Phase 1",
-    title: "School signs-up with TOMISH",
-    description: "Begin your journey with a simple registration process tailored to your school's vision and requirements.",
-    tag: "Instant Onboarding",
+    title: "School Registration & Assessment",
+    description:
+      "Begin with an introductory consultation tailored to your school's board requirements, grade levels, and timetable slots.",
     icon: UserPlus,
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop",
   },
   {
     id: 2,
     stepNumber: "02",
-    phase: "Phase 2",
-    title: "Program Manager is assigned",
-    description: "Get a dedicated expert to oversee curriculum delivery, logistics, and milestone tracking.",
-    tag: "Dedicated Oversight",
+    title: "Dedicated Program Manager",
+    description:
+      "A single Program Manager oversees hardware kit logistics, academic scheduling, and milestone delivery.",
     icon: UserCheck,
-    image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop",
   },
   {
     id: 3,
     stepNumber: "03",
-    phase: "Phase 3",
-    title: "Teacher is recruited and trained",
-    description: "We carefully select, vet, and prepare certified educators specialized in robotics and AI learning.",
-    tag: "Certified Trainers",
+    title: "Trainer Recruitment & Faculty Enablement",
+    description:
+      "TOMISH deploys vetted STEM educators or trains your existing faculty with structured hands-on workshops.",
     icon: GraduationCap,
-    image:
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop",
   },
   {
     id: 4,
     stepNumber: "04",
-    phase: "Phase 4",
-    title: "Teacher starts classes offline Mode",
-    description: "Seamless classroom execution with hands-on STEM hardware kits and modern experiential learning.",
-    tag: "Active Classroom",
+    title: "On-Campus Practical Classes",
+    description:
+      "Students build circuits, sensors, and AI/robotics models directly inside your school campus in small kit teams.",
     icon: MonitorPlay,
-    image:
-      "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=600&auto=format&fit=crop",
   },
   {
     id: 5,
     stepNumber: "05",
-    phase: "Phase 5",
-    title: "Regular audits by Program Manager",
-    description: "Continuous quality assurance, classroom assessments, and mentor evaluations for optimal impact.",
-    tag: "Quality Assurance",
+    title: "Regular Quality Audits",
+    description:
+      "Scheduled classroom observations, mentor evaluations, and lab checks maintain consistent teaching quality.",
     icon: ClipboardCheck,
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
   },
   {
     id: 6,
     stepNumber: "06",
-    phase: "Phase 6",
-    title: "School tracks progress over platform",
-    description: "Monitor student participation, skill acquisitions, and learning metrics through real-time dashboards.",
-    tag: "Live Analytics",
+    title: "Progress Tracking & Certifications",
+    description:
+      "School leadership monitors attendance, project completion, and student certificates across the academic year.",
     icon: BarChart3,
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop",
   },
 ];
 
 function ProcessTimeline() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <section 
-      className="relative w-full py-20 sm:py-24 overflow-hidden bg-slate-50 font-sans text-slate-800 border-t border-slate-200/60"
-      aria-label="How TOMISH Works Process"
+    <section
+      id="partnership"
+      aria-labelledby="partnership-heading"
+      className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 font-sans border-b border-slate-200"
     >
-      {/* Background Atmosphere & Ambient Theme Glows */}
-      <div 
-        className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full blur-[140px]"
-        style={{ backgroundColor: "var(--color-primary, #0a61af)", opacity: 0.07 }}
-      />
-      <div 
-        className="pointer-events-none absolute top-1/2 -right-40 h-[600px] w-[600px] rounded-full blur-[150px]"
-        style={{ backgroundColor: "var(--color-accent, #4381b0)", opacity: 0.06 }}
-      />
-      <div 
-        className="pointer-events-none absolute -bottom-40 left-1/4 h-[500px] w-[500px] rounded-full blur-[140px]"
-        style={{ backgroundColor: "var(--color-secondary, #b9d7ea)", opacity: 0.12 }}
-      />
-
-      {/* Background Precision Dot Grid Pattern */}
-      <div 
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage: `radial-gradient(rgba(10, 97, 175, 0.6) 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 z-10">
-        
-        {/* Section Header */}
-        <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-14">
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--color-secondary,#b9d7ea)] bg-white text-[var(--color-primary,#0a61af)] text-xs font-mono font-semibold uppercase tracking-wider shadow-xs mb-4"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[var(--color-primary,#0a61af)]" />
-            <span>Implementation Framework</span>
-          </motion.div>
-
-          <motion.h2
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.4, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight font-serif text-slate-900 leading-tight"
-          >
-            Empowering Success with{" "}
-            <span 
-              className="relative inline-block text-[var(--color-primary,#0a61af)]"
+      <div className="max-w-7xl mx-auto space-y-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              How Partnership Works
+            </p>
+            <h2
+              id="partnership-heading"
+              className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-navy [text-wrap:balance]"
             >
-              TOMISH Solutions
-              <span 
-                className="absolute -bottom-1 left-0 right-0 h-1 rounded-full opacity-60"
-                style={{ backgroundColor: "var(--color-secondary, #b9d7ea)" }}
-              />
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.4, delay: 0.2 }}
-            className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed font-sans"
-          >
-            We take end-to-end responsibility for STEM curriculum delivery, educator deployment, continuous quality audits, and verifiable student outcomes.
-          </motion.p>
-        </div>
-
-        {/* Circular Orbital Process Wheel */}
-        <div className="w-full">
-          <CircularProcessWheel steps={stepsData} />
-        </div>
-
-        {/* Bottom Milestone Completion Badge & Call-To-Action */}
-        <motion.div 
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.3 }}
-          className="mt-16 sm:mt-20 text-center relative z-20"
-        >
-          {/* Supporting Micro-Trust Signals */}
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs font-medium text-slate-600">
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-primary,#0a61af)]" />
-              <span>Zero Setup Friction</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-primary,#0a61af)]" />
-              <span>Dedicated Mentor Support</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-primary,#0a61af)]" />
-              <span>Transparent Analytics</span>
-            </div>
+              From Initial Consultation to Certified Student Outcomes
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              TOMISH manages curriculum delivery, educator deployment, classroom audits, and student assessment across six clear phases.
+            </p>
           </div>
 
-          {/* CTA Button */}
-          <motion.div
-            whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-            className="inline-block"
-          >
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2.5 rounded-2xl px-8 py-3.5 text-sm sm:text-base font-semibold text-white shadow-xl transition-all duration-300 active:scale-95 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-primary,#0a61af)]"
-              style={{
-                background: "linear-gradient(135deg, var(--color-primary, #0a61af), var(--color-accent, #4381b0))",
-                boxShadow: "0 12px 25px -5px rgba(10, 97, 175, 0.35)",
-              }}
-            >
-              <span>Get Started Today with TOMISH</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </motion.div>
-        </motion.div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-700">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              Turnkey onboarding
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              Ongoing mentor audits
+            </span>
+          </div>
+        </div>
 
+        {/* Clean 6-Step Grid (Replaces circular animation and stock images) */}
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {PARTNERSHIP_STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <li
+                key={step.id}
+                className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-surface-tint border border-secondary/60 flex items-center justify-center text-primary shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-xs font-sans font-bold text-primary tabular-nums">
+                      Step {step.stepNumber}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-navy mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="rounded-xl bg-navy text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-2xl">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white [text-wrap:balance]">
+              Ready to launch a STEM &amp; Robotics Lab at your school?
+            </h3>
+            <p className="text-sm text-slate-300">
+              Schedule an on-campus or virtual walkthrough with our academic implementation team.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+          >
+            <span>Book a School Demo</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
 export default memo(ProcessTimeline);
-

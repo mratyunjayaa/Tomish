@@ -3,10 +3,11 @@ import SEO from "../components/common/SEO";
 import HeroSection from "../components/hero/HeroSection";
 import StateBar from "./StateBar";
 import ServicesSection from "../components/ServicesSection";
-import FounderSection from "./FounderSection";
 import FeatureSection from "./FeatureSection";
 import ProcessTimeline from "./ProcessTimeline";
 import TestimonialsSection from "./TestimonialsSection";
+import FounderSection from "./FounderSection";
+import NewsPage from "./NewsPage";
 import FaqSection from "../components/FaqSection";
 import ContactForm from "../components/ContactForm";
 import { FAQ_ITEMS } from "../constants/faqData";
@@ -31,7 +32,7 @@ const homeSchema = {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "email": "connect@tomish.in",
+        "email": "info@tomish.in",
         "telephone": "+91-9478070741"
       }
     },
@@ -65,17 +66,18 @@ export default function HomePage() {
     <div className="flex flex-col w-full">
       <SEO
         title="TOMISH | AI, Robotics & Technology Solutions"
-        description="Empowering students and schools with cutting-edge STEM, Robotics, AI, and IoT education programs. Discover hands-on learning kits and workshops."
+        description="Practical AI, Robotics, IoT, and STEM labs for K-12 schools. Hands-on hardware kits, structured curriculum, trained educators, and ongoing audits."
         canonicalPath="/"
         schema={homeSchema}
       />
       <HeroSection />
       <StateBar />
       <ServicesSection />
-      <FounderSection />
       <FeatureSection />
       <ProcessTimeline />
       <TestimonialsSection />
+      <FounderSection />
+      <NewsPage isHomePreview />
       <FaqSection />
       <ContactForm />
     </div>

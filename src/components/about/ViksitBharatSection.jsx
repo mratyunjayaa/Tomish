@@ -1,90 +1,67 @@
 import React, { memo } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Landmark, TrendingUp, ShieldCheck, Users } from "lucide-react";
+import { TrendingUp, ShieldCheck, Users } from "lucide-react";
 
 const VIKSIT_PILLARS = [
   {
     icon: Users,
     title: "Grassroots Talent Cultivation",
-    desc: "Nurturing deep technical literacy across non-metro and rural schools to democratize India's future innovation talent pool."
+    desc: "Nurturing practical technical literacy across non-metro and rural schools to broaden India's innovation talent pool.",
   },
   {
     icon: TrendingUp,
     title: "Hands-On Maker Mindset",
-    desc: "Shifting the paradigm from rote theory to active physical prototyping with microcontrollers, sensors, and real software logic."
+    desc: "Shifting classrooms from rote memorization to physical prototyping with microcontrollers, sensors, and software logic.",
   },
   {
     icon: ShieldCheck,
     title: "Self-Reliant Innovation",
-    desc: "Empowering students with practical problem-solving capabilities to build indigenous solutions for local agriculture, climate, and community safety."
-  }
+    desc: "Equipping students with problem-solving skills to build practical solutions for agriculture, energy, and local community needs.",
+  },
 ];
 
 function ViksitBharatSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <div className="w-full font-sans">
-      <div className="rounded-3xl bg-gradient-to-br from-white via-slate-50 to-blue-50/40 border border-slate-200/90 p-8 sm:p-10 lg:p-12 shadow-xl shadow-[var(--color-primary,#0a61af)]/5 relative overflow-hidden">
-        {/* Background Subtle Flag Accent Watermark using Toimish Theme Palette */}
-        <div 
-          className="pointer-events-none absolute -right-20 -bottom-20 w-80 h-80 rounded-full blur-[100px] opacity-15"
-          style={{ backgroundColor: "var(--color-primary, #0a61af)" }}
-        />
+      <div className="rounded-xl bg-slate-50 border border-slate-200 p-6 sm:p-10 space-y-8">
+        <div className="max-w-3xl space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            National Vision Alignment
+          </p>
 
-        <div className="relative z-10 space-y-8">
-          {/* Header */}
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--color-secondary,#b9d7ea)] bg-white text-[var(--color-primary,#0a61af)] text-xs font-mono font-bold uppercase tracking-wider shadow-2xs">
-              <Landmark className="w-3.5 h-3.5" />
-              <span>National Vision Alignment</span>
-            </div>
+          <h2
+            id="viksit-heading"
+            className="text-2xl sm:text-3xl font-bold font-serif text-navy leading-tight"
+          >
+            Building Skills for a Future-Ready India &amp; Viksit Bharat 2047
+          </h2>
 
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-slate-900 leading-tight">
-              Building Skills for a Future-Ready India &amp;{" "}
-              <span className="text-[var(--color-primary,#0a61af)]">
-                Viksit Bharat 2047
-              </span>
-            </h3>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            TOMISH is dedicated to building an accessible, practical STEM foundation so students—regardless of geography or school budget—can become active contributors to India&apos;s technological growth.
+          </p>
+        </div>
 
-            <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-sans">
-              As India progresses toward its centennial milestone in 2047, technological sovereignty and economic self-reliance depend on empowering today&apos;s learners. TOMISH is dedicated to building an accessible, high-standard educational foundation so every student—regardless of geography or economic background—can become an active contributor to India&apos;s knowledge economy.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {VIKSIT_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="p-6 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3"
+              >
+                <div className="w-10 h-10 rounded-lg bg-surface-tint border border-secondary/60 flex items-center justify-center text-primary">
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                </div>
 
-          {/* Pillars Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-            {VIKSIT_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: idx * 0.1 }}
-                  className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[var(--color-primary,#0a61af)]/40 transition-all space-y-3"
-                >
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm"
-                    style={{
-                      background: "linear-gradient(135deg, var(--color-primary, #0a61af), var(--color-accent, #4381b0))"
-                    }}
-                  >
-                    <Icon className="w-5 h-5" />
-                  </div>
+                <h3 className="text-base font-bold font-serif text-navy">
+                  {pillar.title}
+                </h3>
 
-                  <h4 className="text-base font-bold font-serif text-slate-900">
-                    {pillar.title}
-                  </h4>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {pillar.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

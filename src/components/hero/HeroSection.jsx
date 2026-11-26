@@ -1,58 +1,58 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import Typewriter from "../common/Typewriter";
-import Lightfallbg from "../common/Lightfallbg";
-
-const WHATSAPP_NUMBER = "9478070741";
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hello! I am interested in partnering with your STEM education programs."
-);
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+import { ArrowRight } from "lucide-react";
 
 function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-start px-4 sm:px-12 lg:px-20 text-white overflow-hidden bg-transparent font-sans">
-      {/* Lightfall Shader Canvas Background */}
-      <div className="absolute inset-0 z-0">
-        <Lightfallbg/>
-      </div>
+    <section
+      aria-labelledby="hero-heading"
+      className="w-full bg-slate-50 text-navy font-sans border-b border-slate-200"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          {/* Primary Message & Actions */}
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-left">
+            <h1
+              id="hero-heading"
+              className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3rem] font-bold leading-[1.15] tracking-tight text-navy [text-wrap:balance]"
+            >
+              Practical AI, Robotics &amp; STEM Learning Built for Schools
+            </h1>
 
-      {/* Dark overlay for extra text readability */}
-      <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              TOMISH partners with K–12 schools across India to deliver hands-on hardware kits, structured curriculum, trained educators, and ongoing classroom support.
+            </p>
 
-      {/* Content Container */}
-      <div className="relative z-20 max-w-3xl space-y-6 pt-12 w-full">
-        <div className="inline-block">
-          <span className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-mono tracking-wide text-slate-200">
-            Creating Future Innovators
-          </span>
-        </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+              >
+                <span>Book a School Demo</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
 
-        <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl min-h-[2.4em] sm:min-h-[auto] bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text text-transparent drop-shadow-sm">
-          <Typewriter text="Empowering the Next Generation of Innovators" />
-        </h1>
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-lg bg-white hover:bg-slate-100 text-navy border border-slate-300 text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
+              >
+                Explore Programs
+              </Link>
+            </div>
+          </div>
 
-        <p className="font-sans text-base sm:text-lg lg:text-xl font-normal leading-relaxed tracking-wide text-slate-200/90 max-w-2xl mt-6">
-          Hands-on learning in AI, Robotics, IoT, Cyber Security, and Automation. Empowering every student to innovate with confidence.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-4 font-sans font-semibold">
-          <Link
-            to="/services"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-[var(--color-primary,#0a61af)] hover:opacity-90 text-white text-center rounded-2xl shadow-lg transition text-sm sm:text-base flex items-center justify-center active:scale-95 whitespace-nowrap"
-          >
-            Explore Programs
-          </Link>
-
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-100 text-[#0a61af] text-center rounded-2xl shadow-md transition text-sm sm:text-base flex items-center justify-center active:scale-95 whitespace-nowrap"
-          >
-            Partner With Us
-          </a>
+          {/* Classroom Illustration */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md aspect-[4/3] sm:aspect-video">
+              <img
+                src="/assets/aistudio/image_af63a448.png"
+                alt="Illustration of an educator guiding school students seated at classroom desks with laptops and textbooks during a practical STEM session"
+                className="w-full h-full object-cover object-[65%_45%] sm:object-center block"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

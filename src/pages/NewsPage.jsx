@@ -1,0 +1,323 @@
+import React, { useState, memo } from "react";
+import { Link } from "react-router-dom";
+import {
+  Calendar,
+  MapPin,
+  Tag,
+  ArrowRight,
+  Images,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import SEO from "../components/common/SEO";
+import CtaBanner from "../components/common/CtaBanner";
+import { FEATURED_NEWS_STORY } from "../constants/newsData";
+
+const newsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tomish.in/",
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "News & Updates",
+          "item": "https://tomish.in/news",
+        },
+      ],
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": FEATURED_NEWS_STORY.headline,
+      "datePublished": FEATURED_NEWS_STORY.isoDate,
+      "description": FEATURED_NEWS_STORY.summary,
+      "image": `https://tomish.in${FEATURED_NEWS_STORY.coverImage.src}`,
+      "url": "https://tomish.in/news",
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "TOMISH",
+        "url": "https://tomish.in",
+      },
+      "locationCreated": {
+        "@type": "Place",
+        "name": FEATURED_NEWS_STORY.location,
+      },
+    },
+  ],
+};
+
+function StoryMetaRow({ story }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-tint border border-secondary/70 text-primary font-semibold text-xs">
+        <Tag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span>{story.topic}</span>
+      </span>
+
+      <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+        <Calendar className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+        <time dateTime={story.isoDate}>{story.date}</time>
+      </span>
+
+      <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+        <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+        <span>{story.location}</span>
+      </span>
+    </div>
+  );
+}
+
+function HomeNewsPreview() {
+  const story = FEATURED_NEWS_STORY;
+
+  return (
+    <section
+      id="news"
+      aria-labelledby="home-news-heading"
+      className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white font-sans border-b border-slate-200"
+    >
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              News &amp; Campus Updates
+            </p>
+            <h2
+              id="home-news-heading"
+              className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold tracking-tight text-navy"
+            >
+              Latest Training Highlights
+            </h2>
+          </div>
+
+          <Link
+            to="/news"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md self-start sm:self-auto"
+          >
+            <span>View Full Story &amp; Gallery</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <article className="rounded-xl bg-slate-50 border border-slate-200 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6 p-4 sm:p-6">
+            <Link
+              to="/news"
+              className="block rounded-lg overflow-hidden border border-slate-200 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <img
+                  src={story.coverImage.src}
+                  alt={story.coverImage.alt}
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </Link>
+          </div>
+
+          <div className="lg:col-span-6 p-6 sm:p-8 lg:pl-2 space-y-4">
+            <StoryMetaRow story={story} />
+
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-navy leading-snug">
+              <Link
+                to="/news"
+                className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline"
+              >
+                {story.headline}
+              </Link>
+            </h3>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {story.summary}
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                to="/news"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <Images className="w-4 h-4" aria-hidden="true" />
+                <span>Read Story &amp; Browse Photos</span>
+              </Link>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function NewsPage({ isHomePreview = false }) {
+  const story = FEATURED_NEWS_STORY;
+  const photos = story.gallery;
+  const [showGallery, setShowGallery] = useState(false);
+
+  if (isHomePreview) {
+    return <HomeNewsPreview />;
+  }
+
+  return (
+    <>
+      <SEO
+        title="News & Updates | TOMISH"
+        description="Read TOMISH's featured update from JNV Mahisagar: One-Month Automation & Robotics Training Concludes Successfully on 27 February 2026."
+        canonicalPath="/news"
+        schema={newsSchema}
+      />
+
+      <div className="w-full font-sans bg-slate-50 text-slate-800">
+        {/* Page Header */}
+        <section
+          aria-labelledby="news-page-heading"
+          className="w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-slate-200"
+        >
+          <div className="max-w-7xl mx-auto space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              News &amp; Campus Updates
+            </p>
+            <h1
+              id="news-page-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-navy tracking-tight leading-[1.15]"
+            >
+              TOMISH School Training Updates
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+              Verified program updates and classroom highlights from TOMISH automation, robotics, and STEM training sessions.
+            </p>
+          </div>
+        </section>
+
+        {/* Featured Story + Gallery */}
+        <section
+          aria-labelledby="featured-story-heading"
+          className="w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200"
+        >
+          <div className="max-w-7xl mx-auto space-y-12">
+            {/* Featured News Card */}
+            <article className="rounded-xl bg-slate-50 border border-slate-200 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-6 p-4 sm:p-6">
+                <div className="rounded-lg overflow-hidden border border-slate-200 bg-white">
+                  <div className="aspect-[16/9] w-full overflow-hidden">
+                    <img
+                      src={story.coverImage.src}
+                      alt={story.coverImage.alt}
+                      className="w-full h-full object-cover object-center"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 p-6 sm:p-8 lg:pl-2 space-y-4">
+                <StoryMetaRow story={story} />
+
+                <h2
+                  id="featured-story-heading"
+                  className="text-2xl sm:text-3xl font-serif font-bold text-navy tracking-tight leading-snug"
+                >
+                  {story.headline}
+                </h2>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {story.summary}
+                </p>
+
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <button
+                    type="button"
+                    aria-expanded={showGallery}
+                    aria-controls="story-gallery"
+                    onClick={() => setShowGallery((prev) => !prev)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <Images className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      {showGallery
+                        ? "Hide Training Photos"
+                        : `Browse All Photos (${photos.length})`}
+                    </span>
+                    {showGallery ? (
+                      <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
+
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-navy text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <span>Book a School Demo</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            {/* Story Photo Gallery (shown only when user chooses to browse all photos) */}
+            {showGallery && (
+              <div id="story-gallery" className="space-y-6 scroll-mt-24">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      {story.location} · {story.date}
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-serif font-bold text-navy mt-1">
+                      Training Photo Gallery
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Showing all {photos.length} photos from the training program.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {photos.map((photo) => (
+                    <figure
+                      key={photo.id}
+                      className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs flex flex-col"
+                    >
+                      <div
+                        className={`w-full overflow-hidden bg-slate-100 ${
+                          photo.aspect === "wide"
+                            ? "aspect-[16/9]"
+                            : "aspect-square"
+                        }`}
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="w-full h-full object-cover object-center"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+
+                      <figcaption className="p-4 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white border-t border-slate-200 flex-1">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <CtaBanner />
+      </div>
+    </>
+  );
+}
+
+export default memo(NewsPage);

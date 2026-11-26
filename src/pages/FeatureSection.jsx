@@ -1,6 +1,6 @@
-import React, { useRef, useEffect, useState, memo } from "react";
-import { useLocation } from "react-router-dom";
-import { motion, useInView, animate } from "framer-motion";
+import React, { memo } from "react";
+import { useLocation, Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { statsData, featuresData } from "../constants/featureData";
 import SEO from "../components/common/SEO";
 
@@ -19,49 +19,26 @@ const featureSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Features & Impact",
+          "name": "Innovation Labs & Setup",
           "item": "https://tomish.in/features"
         }
       ]
     },
     {
       "@type": "WebPage",
-      "name": "Impact & STEM Lab Features | TOMISH Solutions",
+      "name": "Innovation Labs & Setup | TOMISH",
       "url": "https://tomish.in/features",
-      "description": "Discover TOMISH's impact across 10,000+ students and 50+ partner schools. Explore our cutting-edge AI and robotics laboratory features."
+      "description": "Discover TOMISH's STEM lab setup, 5V DC classroom hardware kits, teacher enablement, and curriculum alignment across 50+ partner schools."
     }
   ]
 };
 
-const MemoizedCounterNumber = memo(function CounterNumber({ value = "" }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  const numericValue = parseInt(value.replace(/[^0-9]/g, ""), 10) || 0;
-  const suffix = value.replace(/[0-9]/g, "");
-
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (isInView) {
-      const controls = animate(0, numericValue, {
-        duration: 2,
-        ease: "easeOut",
-        onUpdate(latest) {
-          setDisplayValue(Math.floor(latest));
-        },
-      });
-      return () => controls.stop();
-    }
-  }, [isInView, numericValue]);
-
-  return (
-    <span ref={ref} className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight inline-block font-sans">
-      {displayValue}
-      {suffix}
-    </span>
-  );
-});
+const LAB_REQUIREMENTS = [
+  "Standard classroom with basic desks and electrical outlets",
+  "Computers, laptops, or tablets for coding exercises",
+  "Low-voltage 5V DC modular kits & tools supplied by TOMISH",
+  "Batches of 20–35 students collaborating in teams of 2–3 per kit",
+];
 
 function FeatureSection() {
   const location = useLocation();
@@ -73,112 +50,108 @@ function FeatureSection() {
     <>
       {isFeaturesPage && (
         <SEO
-          title="Innovation Labs & Products | TOMISH"
-          description="Discover TOMISH's impact across 10,000+ students and 50+ partner schools. Explore our cutting-edge AI and robotics laboratory features."
+          title="Innovation Labs & Setup | TOMISH"
+          description="Discover TOMISH's STEM lab setup, 5V DC classroom hardware kits, teacher enablement, and curriculum alignment across 50+ partner schools."
           canonicalPath="/features"
           schema={featureSchema}
         />
       )}
-      <section className="relative w-full py-16 px-4 sm:px-8 md:px-12 bg-slate-50/50 font-sans overflow-hidden">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center mb-12 sm:mb-16">
-            {isFeaturesPage ? (
-              <motion.h1
-                initial={{ opacity: 0, y: -10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight font-serif"
-              >
-                Making a Real Impact
-              </motion.h1>
-            ) : (
-              <motion.h2
-                initial={{ opacity: 0, y: -10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight font-serif"
-              >
-                Making a Real Impact
-              </motion.h2>
-            )}
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal"
-            >
-              We are building the future of education through large-scale STEM initiatives,
-              transforming classrooms into innovation hubs.
-            </motion.p>
+
+      <section
+        id="lab-setup"
+        aria-labelledby="features-heading"
+        className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white font-sans border-b border-slate-200"
+      >
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                School Lab Setup &amp; Teacher Enablement
+              </p>
+              {isFeaturesPage ? (
+                <h1
+                  id="features-heading"
+                  className="text-3xl sm:text-4xl font-serif font-bold text-navy tracking-tight [text-wrap:balance]"
+                >
+                  Everything Needed to Run a Practical STEM Lab on Campus
+                </h1>
+              ) : (
+                <h2
+                  id="features-heading"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-navy tracking-tight [text-wrap:balance]"
+                >
+                  Everything Needed to Run a Practical STEM Lab on Campus
+                </h2>
+              )}
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Schools do not need complex infrastructure or prior technical faculty to launch AI and Robotics education. TOMISH supplies classroom-safe hardware, structured lesson plans, and trained instructors or faculty training.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <span>Book a School Demo</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 rounded-xl bg-slate-50 border border-slate-200 p-6 sm:p-7 space-y-4">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-navy">
+                School Infrastructure Checklist
+              </h3>
+              <ul className="space-y-3">
+                {LAB_REQUIREMENTS.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.id || index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                whileHover={{
-                  y: -6,
-                  scale: 1.02,
-                  boxShadow:
-                    "0 12px 25px -5px rgba(10, 97, 175, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04)",
-                }}
-                className="bg-white rounded-2xl p-6 sm:p-8 text-center border border-slate-200/60 shadow-xs transition-all duration-300 flex flex-col items-center justify-center cursor-pointer"
-              >
-                <MemoizedCounterNumber value={stat.value} />
-                <span className="mt-2 text-xs sm:text-sm font-semibold text-slate-600">
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+          {isFeaturesPage && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {stats.map((stat) => (
+                <div
+                  key={stat.id}
+                  className="rounded-xl bg-surface-tint border border-secondary/60 p-5 sm:p-6 text-center"
+                >
+                  <p className="text-2xl sm:text-3xl font-bold text-navy tabular-nums">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-slate-600">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <motion.div
-                  key={feature.id || index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
-                  whileHover="hover"
-                  variants={{
-                    hover: {
-                      y: -6,
-                      scale: 1.02,
-                      boxShadow:
-                        "0 12px 25px -5px rgba(10, 97, 175, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.04)",
-                    },
-                  }}
-                  className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/60 shadow-xs transition-all duration-300 flex flex-col justify-start cursor-pointer group"
+                <div
+                  key={feature.id}
+                  className="rounded-xl bg-white p-6 border border-slate-200 shadow-xs flex flex-col justify-start"
                 >
                   {Icon && (
-                    <motion.div
-                      variants={{
-                        hover: { scale: 1.1, rotate: 5 },
-                      }}
-                      transition={{ type: "spring", stiffness: 350, damping: 15 }}
-                      className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-primary mb-5 transition-colors group-hover:bg-primary group-hover:text-white shrink-0"
-                    >
-                      <Icon className="w-5 h-5" />
-                    </motion.div>
+                    <div className="w-10 h-10 rounded-lg bg-surface-tint border border-secondary/60 flex items-center justify-center text-primary mb-4 shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
                   )}
 
-                  <h3 className="text-base font-bold text-primary mb-2 transition-colors group-hover:text-accent">
+                  <h3 className="font-serif text-base font-bold text-navy mb-2">
                     {feature.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {feature.description}
                   </p>
-                </motion.div>
+                </div>
               );
             })}
           </div>

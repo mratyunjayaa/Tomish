@@ -12,7 +12,7 @@ export const testimonialsData = [
     rating: 5,
     quote:
       "The STEM lab established by TOMISH Solutions has become the center of innovation in our school. Their teacher training and support have been outstanding.",
-    name: "MAHENDRA BARASIWAL",
+    name: "Mahendra Barasiwal",
     role: "Principal, Jawahar Navodaya Vidyalaya, Mahisagar",
   },
   {
@@ -20,7 +20,7 @@ export const testimonialsData = [
     rating: 5,
     quote:
       "Our students are now building real-world projects using robotics and AI. TOMISH Solutions has significantly enhanced our STEM ecosystem.",
-    name: "KESHAR SINGH MEENA",
+    name: "Keshar Singh Meena",
     role: "Principal, Jawahar Navodaya Vidyalaya, Surendranagar",
   },
   {

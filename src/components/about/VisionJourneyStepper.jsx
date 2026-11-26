@@ -1,10 +1,8 @@
 import React, { memo, useState, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronRight, CheckCircle2 } from "lucide-react";
 import { VISION_JOURNEY_STAGES } from "../../constants/visionData";
 
 function VisionJourneyStepper() {
-  const prefersReducedMotion = useReducedMotion();
   const [activeStageIndex, setActiveStageIndex] = useState(0);
 
   const activeStage = VISION_JOURNEY_STAGES[activeStageIndex];
@@ -39,64 +37,52 @@ function VisionJourneyStepper() {
   }, []);
 
   return (
-    <div className="w-full font-sans">
-      {/* Horizontal / Wrapped Stage Indicators Track */}
-      <div 
+    <div className="w-full font-sans space-y-6">
+      <div
         role="tablist"
         aria-label="Founder vision 7-stage transformation journey"
-        className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-2.5 mb-8"
+        className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"
       >
         {VISION_JOURNEY_STAGES.map((stage, idx) => {
           const Icon = stage.icon;
           const isActive = activeStageIndex === idx;
-          const isPassed = idx < activeStageIndex;
 
           return (
             <button
               key={stage.id}
+              type="button"
               role="tab"
               id={`journey-tab-${stage.id}`}
               aria-selected={isActive}
               aria-controls={`journey-panel-${stage.id}`}
               tabIndex={isActive ? 0 : -1}
               onClick={() => handleSelectStage(idx)}
-              onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`relative flex flex-col items-center p-3 sm:p-3.5 rounded-2xl border transition-all duration-300 cursor-pointer text-center group ${
+              onKeyDown={handleKeyDown}
+              className={`flex flex-col items-center p-3.5 rounded-xl border transition-colors cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 isActive
-                  ? "bg-[var(--color-primary,#0a61af)] text-white border-[var(--color-primary,#0a61af)] shadow-lg shadow-[var(--color-primary,#0a61af)]/20 ring-2 ring-[var(--color-secondary,#b9d7ea)] scale-[1.02]"
-                  : isPassed
-                  ? "bg-white text-slate-800 border-[var(--color-secondary,#b9d7ea)]/80 hover:border-[var(--color-primary,#0a61af)]/50"
-                  : "bg-white/80 text-slate-600 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                  ? "bg-primary text-white border-primary shadow-xs"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-primary/50"
               }`}
             >
-              {/* Top Step Number Badge */}
               <span
-                className={`text-[10px] font-mono font-bold mb-1.5 px-2 py-0.5 rounded-md ${
-                  isActive
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-500 group-hover:text-slate-700"
+                className={`text-[11px] font-sans font-semibold mb-1.5 tabular-nums ${
+                  isActive ? "text-secondary" : "text-slate-400"
                 }`}
               >
                 {stage.step}
               </span>
 
-              {/* Icon */}
               <div
-                className={`w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 transition-transform duration-300 ${
+                className={`w-8 h-8 rounded-lg flex items-center justify-center mb-1.5 ${
                   isActive
-                    ? "bg-white text-[var(--color-primary,#0a61af)] scale-110 shadow-sm"
-                    : "bg-slate-100 text-slate-600 group-hover:bg-[var(--color-secondary,#b9d7ea)]/30 group-hover:text-[var(--color-primary,#0a61af)]"
+                    ? "bg-white/15 text-white"
+                    : "bg-surface-tint text-primary"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
               </div>
 
-              {/* Label */}
-              <span
-                className={`text-[11px] font-bold tracking-wider font-mono ${
-                  isActive ? "text-white" : "text-slate-700 group-hover:text-slate-900"
-                }`}
-              >
+              <span className="text-[11px] font-semibold leading-tight">
                 {stage.label}
               </span>
             </button>
@@ -104,99 +90,69 @@ function VisionJourneyStepper() {
         })}
       </div>
 
-      {/* Active Stage Detailed Spotlight Display */}
-      <div className="relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeStage.id}
-            id={`journey-panel-${activeStage.id}`}
-            role="tabpanel"
-            aria-labelledby={`journey-tab-${activeStage.id}`}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? false : { opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-            className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-xl shadow-[var(--color-primary,#0a61af)]/5 relative overflow-hidden"
-          >
-            {/* Top Accent Strip */}
-            <div 
-              className="absolute top-0 left-0 right-0 h-1.5"
-              style={{
-                background: "linear-gradient(90deg, var(--color-primary, #0a61af), var(--color-accent, #4381b0), var(--color-secondary, #b9d7ea))"
-              }}
-            />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              {/* Left Column: Stage Info */}
-              <div className="lg:col-span-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase border bg-[var(--color-secondary,#b9d7ea)]/25 border-[var(--color-secondary,#b9d7ea)] text-[var(--color-primary,#0a61af)]">
-                    Phase {activeStage.step} of 07 • {activeStage.label}
-                  </span>
-                  <span className="text-xs font-medium text-slate-500 font-mono">
-                    {activeStage.tagline}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif leading-snug">
-                  {activeStage.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl font-sans">
-                  {activeStage.summary}
-                </p>
-
-                {/* Action Highlight Pill */}
-                <div className="flex items-center gap-2.5 pt-2 text-xs sm:text-sm font-semibold text-[var(--color-primary,#0a61af)]">
-                  <CheckCircle2 className="w-5 h-5 shrink-0 text-[var(--color-primary,#0a61af)]" />
-                  <span>{activeStage.actionHighlight}</span>
-                </div>
-              </div>
-
-              {/* Right Column: Stage Visual Card & Navigation */}
-              <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center space-y-4">
-                <div 
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-white shadow-lg"
-                  style={{
-                    background: "linear-gradient(135deg, var(--color-primary, #0a61af), var(--color-accent, #4381b0))"
-                  }}
-                >
-                  <ActiveIcon className="w-8 h-8 sm:w-10 sm:h-10 animate-pulse" />
-                </div>
-
-                <div className="space-y-1">
-                  <p className="text-xs font-mono uppercase text-slate-500">
-                    Step {activeStage.step} in Action
-                  </p>
-                  <p className="text-sm font-bold text-slate-900">
-                    {activeStage.label} Pathway
-                  </p>
-                </div>
-
-                {/* Next / Previous Stepper Controls */}
-                <div className="flex items-center gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={handlePrevStage}
-                    aria-label="Previous transformation stage"
-                    className="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition active:scale-95 cursor-pointer"
-                  >
-                    Previous
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNextStage}
-                    aria-label="Next transformation stage"
-                    className="inline-flex items-center gap-1 px-4 py-1.5 rounded-xl bg-[var(--color-primary,#0a61af)] hover:bg-[var(--color-accent,#4381b0)] text-white text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer"
-                  >
-                    <span>Next Stage</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
+      <div
+        id={`journey-panel-${activeStage.id}`}
+        role="tabpanel"
+        aria-labelledby={`journey-tab-${activeStage.id}`}
+        className="rounded-xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-8 space-y-3.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
+              <span className="tabular-nums">Phase {activeStage.step} of 07</span>
+              <span aria-hidden="true">·</span>
+              <span>{activeStage.tagline}</span>
             </div>
-          </motion.div>
-        </AnimatePresence>
+
+            <h3 className="text-xl sm:text-2xl font-bold text-navy font-serif leading-snug">
+              {activeStage.title}
+            </h3>
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+              {activeStage.summary}
+            </p>
+
+            <div className="flex items-center gap-2 pt-1 text-xs sm:text-sm font-semibold text-navy">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>{activeStage.actionHighlight}</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-xl bg-slate-50 border border-slate-200 text-center space-y-4">
+            <div className="w-12 h-12 rounded-lg bg-primary text-white flex items-center justify-center">
+              <ActiveIcon className="w-6 h-6" aria-hidden="true" />
+            </div>
+
+            <div>
+              <p className="text-xs font-sans font-semibold text-slate-500">
+                Step {activeStage.step}
+              </p>
+              <p className="text-sm font-bold text-navy mt-0.5">
+                {activeStage.label}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handlePrevStage}
+                aria-label="Previous transformation stage"
+                className="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-navy text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={handleNextStage}
+                aria-label="Next transformation stage"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span>Next Stage</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

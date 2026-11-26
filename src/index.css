@@ -1,19 +1,35 @@
 @import "tailwindcss";
 
 @theme {
+  --color-navy: #0b1f3a;
+  --color-navy-light: #132e53;
   --color-primary: #0a61af;
+  --color-primary-hover: #084d8c;
   --color-accent: #4381b0;
   --color-secondary: #b9d7ea;
-  --color-app-bg: #769fcd;
+  --color-surface-tint: #eff6fc;
 
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Playfair Display", "Ivar Display", Georgia, serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* 1. Global Reset & Body Styling */
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -21,6 +37,9 @@ body {
   padding: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
+  font-weight: 400;
+  background-color: #f8fafc;
+  color: #1e293b;
 }
 
 #root {
@@ -29,20 +48,10 @@ body {
   z-index: 1;
 }
 
-/* 2. Video Styling */
-.bg-video {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  z-index: -1;
-  pointer-events: none;
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-.hero-container {
-  position: relative;
-  min-height: 100vh;
-  background: transparent !important; 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
