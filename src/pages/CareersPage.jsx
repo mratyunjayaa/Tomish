@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import SEO from "../components/common/SEO";
+import Breadcrumbs from "../components/common/Breadcrumbs";
 import {
   CAREERS_EMAIL,
   CAREERS_WHATSAPP_NUMBER,
@@ -18,10 +19,9 @@ import {
   buildCareersWhatsAppUrl,
 } from "../utils/careersLinks";
 
-const CAREERS_TITLE =
-  "Careers at TOMISH | Join Our STEM, Robotics & AI Education Team";
+const CAREERS_TITLE = "Careers at TOMISH | STEM, AI & Robotics Education";
 const CAREERS_DESCRIPTION =
-  "Explore careers at TOMISH. Help bring STEM, robotics, AI, and automation education to schools. Send your CV to info@tomish.in or contact us on WhatsApp.";
+  "Explore career opportunities at TOMISH and help bring STEM, coding, AI and robotics learning to schools. Send your CV to info@tomish.in.";
 
 const careersSchema = {
   "@context": "https://schema.org",
@@ -122,6 +122,12 @@ function CareersPage() {
           className="w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-slate-200"
         >
           <div className="max-w-7xl mx-auto space-y-4">
+            <Breadcrumbs
+              items={[
+                { label: "Home", path: "/" },
+                { label: "Careers" },
+              ]}
+            />
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               TOMISH Careers
             </p>

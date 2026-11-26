@@ -2,6 +2,7 @@ import React, { memo, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { ArrowRight, MapPin, CheckCircle2, GraduationCap } from "lucide-react";
 import SEO from "../components/common/SEO";
+import Breadcrumbs from "../components/common/Breadcrumbs";
 import TechCoreVisual from "../components/about/TechCoreVisual";
 import VisionJourneyStepper from "../components/about/VisionJourneyStepper";
 import ImpactDomainsGrid from "../components/about/ImpactDomainsGrid";
@@ -30,20 +31,28 @@ const aboutSchema = {
       ]
     },
     {
+      "@type": "EducationalOrganization",
+      "@id": "https://tomish.in/#organization",
+      "name": "TOMISH",
+      "url": "https://tomish.in",
+      "logo": "https://tomish.in/favicon.svg",
+      "email": "info@tomish.in",
+      "telephone": "+91-9478070741",
+      "sameAs": ["https://www.instagram.com/tomish.in"]
+    },
+    {
       "@type": "AboutPage",
       "@id": "https://tomish.in/about#webpage",
-      "name": "About TOMISH | Founder Vision, Mission & Tech Education",
+      "name": "About TOMISH | STEM, AI & Robotics Education",
       "url": "https://tomish.in/about",
       "description":
-        "Discover Abhishek Mishra's vision at TOMISH to empower students in rural, semi-urban, and urban communities with affordable, hands-on AI, Robotics, IoT, Cybersecurity, and STEM education.",
+        "Learn about TOMISH and its work with schools to deliver practical STEM, AI, robotics and technology education.",
       "mainEntity": {
         "@type": "Person",
         "name": "Abhishek Mishra",
         "jobTitle": "Founder",
         "worksFor": {
-          "@type": "EducationalOrganization",
-          "name": "TOMISH",
-          "url": "https://tomish.in"
+          "@id": "https://tomish.in/#organization"
         }
       }
     }
@@ -155,8 +164,8 @@ function FounderSection() {
   return (
     <>
       <SEO
-        title="About TOMISH | Founder Vision, Mission & Tech Education"
-        description="Discover Abhishek Mishra's vision at TOMISH: empowering students across India with affordable, hands-on AI, Robotics, STEM, IoT, and future-ready technology education."
+        title="About TOMISH | STEM, AI & Robotics Education"
+        description="Learn about TOMISH and its work with schools to deliver practical STEM, AI, robotics and technology education."
         canonicalPath="/about"
         schema={aboutSchema}
       />
@@ -169,7 +178,14 @@ function FounderSection() {
           className="w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200"
         >
           <div className="max-w-7xl mx-auto space-y-12">
-            <div className="max-w-3xl space-y-3">
+            <div className="max-w-3xl space-y-3.5">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", path: "/" },
+                  { label: "About TOMISH" },
+                ]}
+                className="pb-1"
+              />
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                 About TOMISH
               </p>

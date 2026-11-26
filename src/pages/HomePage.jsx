@@ -22,18 +22,23 @@ const homeSchema = {
       "url": "https://tomish.in",
       "logo": "https://tomish.in/favicon.svg",
       "image": "https://tomish.in/og-image.svg",
-      "description": "TOMISH empowers students and educational institutions with hands-on AI, Robotics, IoT, and STEM curriculum and labs.",
+      "description": "TOMISH supports schools with hands-on STEM, coding, AI, robotics and IoT learning through curriculum, teacher training and lab programs.",
+      "email": "info@tomish.in",
+      "telephone": "+91-9478070741",
+      "sameAs": ["https://www.instagram.com/tomish.in"],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Lucknow",
         "addressRegion": "Uttar Pradesh",
+        "postalCode": "226010",
         "addressCountry": "IN"
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
         "email": "info@tomish.in",
-        "telephone": "+91-9478070741"
+        "telephone": "+91-9478070741",
+        "availableLanguage": ["English", "Hindi"]
       }
     },
     {
@@ -41,7 +46,7 @@ const homeSchema = {
       "@id": "https://tomish.in/#website",
       "url": "https://tomish.in",
       "name": "TOMISH",
-      "description": "AI, Robotics & Technology Solutions",
+      "description": "TOMISH supports schools with hands-on STEM, coding, AI, robotics and IoT learning through curriculum, teacher training and lab programs.",
       "publisher": {
         "@id": "https://tomish.in/#organization"
       }
@@ -65,8 +70,8 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
       <SEO
-        title="TOMISH | AI, Robotics & Technology Solutions"
-        description="Practical AI, Robotics, IoT, and STEM labs for K-12 schools. Hands-on hardware kits, structured curriculum, trained educators, and ongoing audits."
+        title="TOMISH | STEM, Coding, AI & Robotics Education for Schools"
+        description="TOMISH supports schools with hands-on STEM, coding, AI, robotics and IoT learning through curriculum, teacher training and lab programs."
         canonicalPath="/"
         schema={homeSchema}
       />

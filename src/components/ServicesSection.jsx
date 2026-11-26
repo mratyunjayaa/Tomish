@@ -4,6 +4,17 @@ import { X, CheckCircle2, ArrowRight } from "lucide-react";
 import { SERVICES_DATA } from "../constants/services";
 import CtaBanner from "./common/CtaBanner";
 import SEO from "./common/SEO";
+import Breadcrumbs from "./common/Breadcrumbs";
+
+const DEDICATED_PROGRAM_LINKS = [
+  { label: "STEM Education", path: "/stem-education" },
+  { label: "Coding Education", path: "/coding-education" },
+  { label: "AI in Schools", path: "/ai-in-schools" },
+  { label: "Robotics & Automation", path: "/robotics-automation" },
+  { label: "Cybersecurity Bootcamp", path: "/cyber-security-bootcamp" },
+  { label: "Teacher Training", path: "/teacher-training" },
+  { label: "School Lab Setup", path: "/school-lab-setup" },
+];
 
 const servicesSchema = {
   "@context": "https://schema.org",
@@ -20,22 +31,33 @@ const servicesSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Programs & Services",
+          "name": "Programs Overview",
           "item": "https://tomish.in/services"
         }
       ]
     },
     {
-      "@type": "Service",
-      "name": "STEM & Robotics Learning Programs",
-      "provider": {
-        "@type": "EducationalOrganization",
-        "name": "TOMISH",
-        "url": "https://tomish.in"
+      "@type": "Organization",
+      "@id": "https://tomish.in/#organization",
+      "name": "TOMISH",
+      "url": "https://tomish.in",
+      "logo": "https://tomish.in/favicon.svg",
+      "email": "info@tomish.in",
+      "telephone": "+91-9478070741",
+      "sameAs": ["https://www.instagram.com/tomish.in"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tomish.in/services#webpage",
+      "name": "Programs Overview | TOMISH",
+      "url": "https://tomish.in/services",
+      "description": "Explore TOMISH school programs covering STEM education, coding, AI, robotics, automation, cybersecurity awareness, teacher training, and lab setup.",
+      "isPartOf": {
+        "@id": "https://tomish.in/#website"
       },
-      "serviceType": "STEM Education, Robotics Labs, AI Training",
-      "areaServed": "IN",
-      "description": "Comprehensive school and student learning tracks covering AI, Robotics, IoT, Microcontrollers, and Cybersecurity."
+      "about": {
+        "@id": "https://tomish.in/#organization"
+      }
     }
   ]
 };
@@ -66,8 +88,8 @@ function ServicesSection() {
     <>
       {isServicesPage && (
         <SEO
-          title="Programs & Curriculum | TOMISH"
-          description="Explore TOMISH's comprehensive STEM tracks including AI & Machine Learning, Robotics & Automation, IoT Microcontrollers, and Cybersecurity Labs."
+          title="Programs Overview | TOMISH"
+          description="Explore TOMISH school programs covering STEM education, coding, AI, robotics, automation, cybersecurity awareness, teacher training, and lab setup."
           canonicalPath="/services"
           schema={servicesSchema}
         />
@@ -79,8 +101,18 @@ function ServicesSection() {
         className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 font-sans border-b border-slate-200"
       >
         <div className="max-w-7xl mx-auto">
+          {isServicesPage && (
+            <Breadcrumbs
+              items={[
+                { label: "Home", path: "/" },
+                { label: "Programs Overview" },
+              ]}
+              className="mb-6"
+            />
+          )}
+
           {/* Header */}
-          <div className="max-w-2xl mb-10 sm:mb-12 space-y-3">
+          <div className="max-w-2xl mb-8 sm:mb-10 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               Curriculum &amp; Programs
             </p>
@@ -100,8 +132,26 @@ function ServicesSection() {
               </h2>
             )}
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Structured, hands-on tracks tailored for Primary, Middle, and Senior school students. Select any program to view classroom details.
+              Structured, hands-on tracks tailored for Primary, Middle, and Senior school students. Open a dedicated guide or preview any module below.
             </p>
+          </div>
+
+          {/* Dedicated Program Directory Links (Crawlable Internal Architecture) */}
+          <div className="mb-8 rounded-xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <span className="text-xs font-semibold uppercase tracking-wider text-navy shrink-0">
+              Dedicated Program Guides:
+            </span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              {DEDICATED_PROGRAM_LINKS.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className="font-semibold text-primary hover:text-primary-hover transition-colors underline underline-offset-4 decoration-primary/30 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Services Grid */}
@@ -109,11 +159,9 @@ function ServicesSection() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <button
+                <article
                   key={service.id || service.title}
-                  type="button"
-                  onClick={() => setSelectedService(service)}
-                  className="group text-left h-full flex flex-col justify-between rounded-xl bg-white p-6 border border-slate-200 shadow-xs hover:border-primary/60 hover:shadow-md transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="group text-left h-full flex flex-col justify-between rounded-xl bg-white p-6 border border-slate-200 shadow-xs hover:border-primary/60 hover:shadow-md transition-all duration-150"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">
@@ -125,8 +173,17 @@ function ServicesSection() {
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-base sm:text-lg font-bold tracking-tight text-navy group-hover:text-primary transition-colors mb-2">
-                      {service.title}
+                    <h3 className="font-serif text-base sm:text-lg font-bold tracking-tight text-navy mb-2">
+                      {service.route ? (
+                        <Link
+                          to={service.route}
+                          className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline"
+                        >
+                          {service.title}
+                        </Link>
+                      ) : (
+                        service.title
+                      )}
                     </h3>
 
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -134,14 +191,31 @@ function ServicesSection() {
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-primary">
-                    <span>View curriculum details</span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                  <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-semibold">
+                    {service.route ? (
+                      <Link
+                        to={service.route}
+                        className="inline-flex items-center gap-1.5 text-primary hover:text-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                      >
+                        <span>Explore program</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ) : (
+                      <span className="text-slate-500">School module</span>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedService(service)}
+                      className="text-slate-600 hover:text-navy transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                    >
+                      Quick view
+                    </button>
                   </div>
-                </button>
+                </article>
               );
             })}
           </div>

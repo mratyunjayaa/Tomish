@@ -3,11 +3,11 @@ import { useLocation } from "react-router-dom";
 
 const BASE_URL = "https://tomish.in";
 const DEFAULT_IMAGE = "https://tomish.in/og-image.svg";
-const SITE_NAME = "TOMISH | AI, Robotics & Technology Solutions";
+const SITE_NAME = "TOMISH";
 
 export default function SEO({
-  title = "TOMISH | AI, Robotics & Technology Solutions",
-  description = "Empowering students and schools with cutting-edge STEM, Robotics, AI, and IoT education programs. Discover hands-on learning kits and workshops.",
+  title = "TOMISH | STEM, Coding, AI & Robotics Education for Schools",
+  description = "TOMISH supports schools with hands-on STEM, coding, AI, robotics and IoT learning through curriculum, teacher training and lab programs.",
   canonicalPath,
   ogType = "website",
   ogImage = DEFAULT_IMAGE,
@@ -48,6 +48,7 @@ export default function SEO({
     setLinkTag("canonical", canonicalUrl);
 
     // 3. Primary Meta Tags
+    setMetaTag("name", "title", title);
     setMetaTag("name", "description", description);
     setMetaTag("name", "robots", noIndex ? "noindex, nofollow" : "index, follow");
 
@@ -61,6 +62,7 @@ export default function SEO({
 
     // 5. Twitter Card Tags
     setMetaTag("name", "twitter:card", "summary_large_image");
+    setMetaTag("name", "twitter:url", canonicalUrl);
     setMetaTag("name", "twitter:title", title);
     setMetaTag("name", "twitter:description", description);
     setMetaTag("name", "twitter:image", ogImage);

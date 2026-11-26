@@ -4,25 +4,10 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import WhatsAppFloatingButton from "../components/common/WhatsAppFloatingButton";
 
-const PAGE_TITLES = {
-  "/": "TOMISH | AI, Robotics & Technology Solutions",
-  "/services": "Programs & Curriculum | TOMISH",
-  "/about": "About TOMISH | Founder Vision & STEM Mission",
-  "/contact": "Book a School Demo | TOMISH",
-  "/features": "Innovation Labs & Setup | TOMISH",
-  "/news": "News & Updates | TOMISH",
-  "/careers": "Careers at TOMISH | Join Our STEM, Robotics & AI Education Team",
-};
-
 export default function MainLayout() {
   const location = useLocation();
 
   useEffect(() => {
-    const currentTitle =
-      PAGE_TITLES[location.pathname] ||
-      "TOMISH | AI, Robotics & Technology Solutions";
-    document.title = currentTitle;
-
     if (location.hash) {
       const elementId = location.hash.replace("#", "");
       const element = document.getElementById(elementId);

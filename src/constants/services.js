@@ -18,6 +18,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Our experienced educators conduct engaging IoT workshops where students design smart systems using sensors, microcontrollers, and cloud technologies. Trusted by multiple schools for delivering future-ready STEM education.",
     icon: Radio,
+    route: "/robotics-automation",
     status: "Available",
   },
   {
@@ -28,6 +29,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Students build and program robots while learning electronics, mechanics, and automation. Our expert trainers have successfully conducted robotics programs in numerous schools, making learning interactive and exciting.",
     icon: Cpu,
+    route: "/ai-in-schools",
     status: "Available",
   },
   {
@@ -38,6 +40,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "From cyber awareness to ethical hacking fundamentals, our educators help students understand online safety, digital ethics, and modern security practices through engaging hands-on activities.",
     icon: ShieldCheck,
+    route: "/cyber-security-bootcamp",
     status: "Available",
   },
   {
@@ -48,6 +51,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Our industry-oriented curriculum covers automation concepts, smart systems, and emerging technologies that help students develop future-ready technical skills.",
     icon: Bot,
+    route: "/robotics-automation",
     status: "Available",
   },
   {
@@ -58,6 +62,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Our experienced instructors teach programming using age-appropriate methods, enabling students to create games, applications, and innovative software projects while building confidence in technology.",
     icon: Code,
+    route: "/coding-education",
     status: "Available",
   },
   {
@@ -68,6 +73,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Students learn website development using HTML, CSS, JavaScript, and modern frameworks through practical projects guided by experienced mentors.",
     icon: Globe,
+    route: "/coding-education",
     status: "Available",
   },
   {
@@ -78,6 +84,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Our entrepreneurship programs help students explore business ideas, teamwork, leadership, and innovation through interactive workshops and real-world case studies.",
     icon: Briefcase,
+    route: "/stem-education",
     status: "Available",
   },
   {
@@ -88,6 +95,7 @@ export const SERVICES_DATA = [
     detailedInfo:
       "Our sessions focus on communication, leadership, public speaking, teamwork, interview preparation, and confidence building, helping students excel academically and professionally.",
     icon: UserCheck,
+    route: "/teacher-training",
     status: "Available",
   },
 ];

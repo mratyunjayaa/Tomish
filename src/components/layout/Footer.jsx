@@ -8,20 +8,22 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 const NAVIGATION_LINKS = [
   { label: "Home", path: "/" },
-  { label: "Programs", path: "/services" },
-  { label: "Innovation Labs", path: "/features" },
+  { label: "Programs Overview", path: "/services" },
   { label: "About TOMISH", path: "/about" },
   { label: "News & Updates", path: "/news" },
   { label: "Careers", path: "/careers" },
-  { label: "Book a School Demo", path: "/contact" },
+  { label: "Contact & Demo", path: "/contact" },
+  { label: "School FAQs", path: "/#faq" },
 ];
 
 const PROGRAM_LINKS = [
-  { label: "Robotics & AI", path: "/services" },
-  { label: "Internet of Things (IoT)", path: "/services" },
-  { label: "Coding & Web Development", path: "/services" },
-  { label: "Teacher Training & Audits", path: "/features" },
-  { label: "Institutional FAQs", path: "/#faq" },
+  { label: "STEM Education", path: "/stem-education" },
+  { label: "Coding Education", path: "/coding-education" },
+  { label: "AI in Schools", path: "/ai-in-schools" },
+  { label: "Robotics & Automation", path: "/robotics-automation" },
+  { label: "Cybersecurity Bootcamp", path: "/cyber-security-bootcamp" },
+  { label: "Teacher Training", path: "/teacher-training" },
+  { label: "School Lab Setup", path: "/school-lab-setup" },
 ];
 
 const SOCIAL_LINKS = [
@@ -154,19 +156,6 @@ function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
             <p>© {CURRENT_YEAR} TOMISH Solutions. All rights reserved.</p>
-            <div className="flex items-center gap-3">
-              <Link to="/news" className="hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/news" className="hover:text-white transition-colors">
-                Terms of Service
-              </Link>
-              <span aria-hidden="true">·</span>
-              <Link to="/news" className="hover:text-white transition-colors">
-                Refund Policy
-              </Link>
-            </div>
           </div>
 
           <button

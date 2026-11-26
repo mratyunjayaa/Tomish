@@ -10,6 +10,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import SEO from "../components/common/SEO";
+import Breadcrumbs from "../components/common/Breadcrumbs";
 import CtaBanner from "../components/common/CtaBanner";
 import { NEWS_STORIES } from "../constants/newsData";
 
@@ -32,6 +33,16 @@ const newsSchema = {
           "item": "https://tomish.in/news",
         },
       ],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tomish.in/#organization",
+      "name": "TOMISH",
+      "url": "https://tomish.in",
+      "logo": "https://tomish.in/favicon.svg",
+      "email": "info@tomish.in",
+      "telephone": "+91-9478070741",
+      "sameAs": ["https://www.instagram.com/tomish.in"],
     },
     ...NEWS_STORIES.map((story) => ({
       "@type": "NewsArticle",
@@ -197,8 +208,8 @@ function NewsPage({ isHomePreview = false }) {
   return (
     <>
       <SEO
-        title="News & Updates | TOMISH"
-        description="Read verified TOMISH school training updates from JNV Mahisagar and JNV Surendranagar covering automation, robotics, and AI sessions."
+        title="TOMISH News | School STEM, AI & Robotics Updates"
+        description="Read TOMISH news about school programs, STEM training, robotics activities, lab projects and student learning initiatives."
         canonicalPath="/news"
         schema={newsSchema}
       />
@@ -209,7 +220,13 @@ function NewsPage({ isHomePreview = false }) {
           aria-labelledby="news-page-heading"
           className="w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-slate-50 border-b border-slate-200"
         >
-          <div className="max-w-7xl mx-auto space-y-3">
+          <div className="max-w-7xl mx-auto space-y-4">
+            <Breadcrumbs
+              items={[
+                { label: "Home", path: "/" },
+                { label: "News & Updates" },
+              ]}
+            />
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               News &amp; Campus Updates
             </p>

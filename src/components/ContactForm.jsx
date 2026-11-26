@@ -1,7 +1,17 @@
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Send, CheckCircle2, AlertCircle, ChevronDown } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+} from "lucide-react";
 import SEO from "./common/SEO";
+import Breadcrumbs from "./common/Breadcrumbs";
 import { sanitizeInput, validateForm } from "../utils/contactValidation";
 
 const contactSchema = {
@@ -19,16 +29,33 @@ const contactSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Book a School Demo",
+          "name": "Contact",
           "item": "https://tomish.in/contact"
         }
       ]
     },
     {
+      "@type": "EducationalOrganization",
+      "@id": "https://tomish.in/#organization",
+      "name": "TOMISH",
+      "url": "https://tomish.in",
+      "logo": "https://tomish.in/favicon.svg",
+      "email": "info@tomish.in",
+      "telephone": "+91-9478070741",
+      "sameAs": ["https://www.instagram.com/tomish.in"]
+    },
+    {
       "@type": "ContactPage",
-      "name": "Book a School Demo | Partner with TOMISH STEM Labs",
+      "@id": "https://tomish.in/contact#webpage",
+      "name": "Contact TOMISH | Book a School Demo",
       "url": "https://tomish.in/contact",
-      "description": "Schedule a personalized STEM, AI, and Robotics lab demo for your school or institution. Connect with our education experts today."
+      "description": "Contact TOMISH about STEM, coding, AI, robotics, teacher training or school lab programs. Request a demo for your school.",
+      "isPartOf": {
+        "@id": "https://tomish.in/#website"
+      },
+      "about": {
+        "@id": "https://tomish.in/#organization"
+      }
     }
   ]
 };
@@ -36,11 +63,14 @@ const contactSchema = {
 const SCRIPT_WEBHOOK_URL = import.meta.env.VITE_SCRIPT_WEBHOOK || "";
 
 const SERVICES_LIST = [
-  "AI & Machine Learning",
+  "STEM Education for Schools",
+  "Coding Education",
+  "AI in Schools",
   "Robotics & Automation",
   "IoT & Embedded Systems",
-  "Cybersecurity Lab Tracks",
-  "STEM Innovation Lab",
+  "Cybersecurity Bootcamp",
+  "Teacher Training",
+  "School STEM & Robotics Lab Setup",
 ];
 
 const INITIAL_FORM_STATE = {
@@ -150,8 +180,8 @@ export default function ContactForm() {
     <>
       {isContactPage && (
         <SEO
-          title="Book a School Demo | TOMISH"
-          description="Schedule a personalized STEM, AI, and Robotics lab demo for your school or institution. Connect with our education experts today."
+          title="Contact TOMISH | Book a School Demo"
+          description="Contact TOMISH about STEM, coding, AI, robotics, teacher training or school lab programs. Request a demo for your school."
           canonicalPath="/contact"
           schema={contactSchema}
         />
@@ -163,6 +193,16 @@ export default function ContactForm() {
         className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white font-sans text-slate-800"
       >
         <div className="max-w-4xl mx-auto">
+          {isContactPage && (
+            <Breadcrumbs
+              items={[
+                { label: "Home", path: "/" },
+                { label: "Contact" },
+              ]}
+              className="mb-6"
+            />
+          )}
+
           <div className="text-center mb-10 space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
               School Consultation
@@ -400,6 +440,54 @@ export default function ContactForm() {
               </form>
             )}
           </div>
+
+          {isContactPage && (
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <a
+                href="mailto:info@tomish.in"
+                className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3 hover:border-primary/50 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-navy">Email</p>
+                  <p className="text-xs text-slate-600 break-all mt-0.5">info@tomish.in</p>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/9478070741"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3 hover:border-primary/50 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-navy">WhatsApp / Phone</p>
+                  <p className="text-xs text-slate-600 mt-0.5">+91 9478070741</p>
+                </div>
+              </a>
+
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-navy">Location</p>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Lucknow - 226010, Uttar Pradesh, India
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-start gap-3">
+                <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-navy">Hours</p>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Mon–Sat, 09:00 AM – 05:00 PM IST
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </>
