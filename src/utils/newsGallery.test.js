@@ -15,17 +15,28 @@ test("gallery navigation wraps forward and backward across 4 photos", () => {
   assert.equal(getNextPhotoIndex(0, 0), 0);
 });
 
-test("featured Mahisagar and Surendranagar stories include all supplied photos and valid cover images", () => {
+test("featured Mahisagar and Surendranagar stories omit instructor photos and reflect 12 January 2026 date", () => {
   assert.equal(NEWS_STORIES.length, 2);
-  assert.equal(FEATURED_NEWS_STORY.gallery.length, 4);
+  assert.equal(FEATURED_NEWS_STORY.gallery.length, 2);
   assert.equal(NEWS_STORIES[1].location, "JNV Surendranagar");
-  assert.equal(NEWS_STORIES[1].date, "23 February 2026");
-  assert.equal(NEWS_STORIES[1].gallery.length, 3);
+  assert.equal(NEWS_STORIES[1].date, "12 January 2026");
+  assert.equal(NEWS_STORIES[1].isoDate, "2026-01-12");
+  assert.equal(NEWS_STORIES[1].gallery.length, 2);
+
+  const forbiddenInstructorImages = [
+    "/assets/news/jnv-mahisagar-lab-group.jpg",
+    "/assets/news/jnv-mahisagar-science-day-session.jpg",
+    "/assets/aistudio/image_c96ddab7.png",
+  ];
 
   for (const story of NEWS_STORIES) {
     const sources = story.gallery.map((item) => item.src);
     assert.equal(new Set(sources).size, story.gallery.length);
     assert.ok(sources.includes(story.coverImage.src));
+    assert.ok(!forbiddenInstructorImages.includes(story.coverImage.src));
+    for (const src of sources) {
+      assert.ok(!forbiddenInstructorImages.includes(src));
+    }
   }
 });
 
